@@ -21,6 +21,6 @@ jobs:
         xcodebuild \
           -project BloomYourBody.xcodeproj \
           -scheme BloomYourBody \
-          -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
+          -destination 'generic/platform=iOS Simulator' \
           -quiet \
           build

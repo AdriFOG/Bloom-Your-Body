@@ -71,7 +71,7 @@ struct MissionRow: View {
     var body: some View {
         HStack {
             Image(systemName: mission.isCompleted ? "checkmark.circle.fill" : "circle")
-                .foregroundStyle(mission.isCompleted ? .green : .secondary)
+                .foregroundStyle(mission.isCompleted ? Color.green : Color.secondary)
                 .font(.title3)
             
             VStack(alignment: .leading, spacing: 2) {
