@@ -35,14 +35,15 @@ final class IntroAudio {
 
     func setMuted(_ muted: Bool) {
         self.muted = muted
-        darkPlayer?.isMuted = muted
-        songPlayer?.isMuted = muted
-        engine.mainMixerNode.outputVolume = muted ? 0 : 1
         if muted {
+            songPlayer?.volume = 0
+            darkPlayer?.volume = 0
+            engine.mainMixerNode.outputVolume = 0
             synth.stop()
-        } else if engine.isRunning {
-            synth.play()
+        } else {
+            engine.mainMixerNode.outputVolume = 1
             restoreTrackVolumes()
+            if engine.isRunning { synth.play() }
         }
     }
 
@@ -67,7 +68,7 @@ final class IntroAudio {
     func startSong() {
         guard let songPlayer else { return }
         if songStarted {
-            songPlayer.isMuted = muted
+            songPlayer.volume = muted ? 0 : songVolumeMemory
             return
         }
         songStarted = true
@@ -157,17 +158,17 @@ final class IntroAudio {
         let start = player.volume
         let started = Date()
         let timer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30.0, repeats: true) { [weak self, weak player] timer in
-            guard let player else {
-                timer.invalidate()
-                return
-            }
-            let t = min(1, Date().timeIntervalSince(started) / duration)
-            player.volume = start + (target - start) * Float(t)
-            if player === self?.songPlayer { self?.songVolumeMemory = player.volume }
-            if player === self?.darkPlayer { self?.darkVolumeMemory = player.volume }
-            if t >= 1 {
-                timer.invalidate()
-                self?.fadeTimers[id] = nil
+            Task { @MainActor in
+                guard let self, let player else {
+                    timer.invalidate()
+                    return
+                }
+                let t = min(1, Date().timeIntervalSince(started) / duration)
+                player.volume = self.muted ? 0 : start + (target - start) * Float(t)
+                if t >= 1 {
+                    timer.invalidate()
+                    self.fadeTimers[id] = nil
+                }
             }
         }
         fadeTimers[id] = timer
