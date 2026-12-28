@@ -1,0 +1,90 @@
+{
+  "bookID": "leo-contentment",
+  "editionSHA256": "acb839f342a71bb471b57d248977a27329b06d405814cf6fa20defd67ca44dde",
+  "pages": [
+    {
+      "number": 44,
+      "passages": [
+        "De dónde viene la felicidad",
+        "Vale la pena detenerse un momento a pensar de dónde viene la felicidad.",
+        "¿Viene de cosas como que alguien te quiera, disfrutar de una comida fantástica, tener un cuerpo estupendo, relajarte en la playa o tomar una buena taza de café?",
+        "En realidad, no. Todo eso son fenómenos que ocurren fuera de nosotros y que no causan la felicidad.",
+        "Puede que estén relacionados con la felicidad —ocurren y, al mismo tiempo, somos felices—, pero no hay una relación de causa y efecto.",
+        "Hay algo más que sucede al mismo tiempo. Es lo que ocurre en nuestro cerebro entre el suceso externo (una buena taza de café) y nuestro estado de felicidad.",
+        "¿Qué es eso que sucede? Es un proceso. Veámoslo de cerca.",
+        "1. Nos tomamos una buena taza de café (o leemos un buen libro, comemos unas bayas deliciosas, disfrutamos del sexo, etc.)."
+      ],
+      "question": "Según el autor, ¿qué hay entre la taza de café y el estado de felicidad?",
+      "options": ["Una segunda taza", "Un proceso en el cerebro", "Una relación directa de causa y efecto"],
+      "answer": 1,
+      "evidence": "Es lo que ocurre en nuestro cerebro entre el suceso externo (una buena taza de café) y nuestro estado de felicidad."
+    },
+    {
+      "number": 45,
+      "passages": [
+        "2. Nos fijamos en el café, le prestamos atención. Si no le prestamos atención y estamos leyendo u ocupados en otra cosa mientras lo bebemos, el café no nos da esa felicidad.",
+        "3. Apreciamos lo bueno que hemos percibido en el café. No basta con fijarnos y prestar atención. Tenemos que aceptarlo tal como es y apreciar lo bueno que tiene.",
+        "4. Eso bueno que hemos percibido hace que nos sintamos felices de estar vivos.",
+        "Ahora nos alegra la experiencia de vivir, la vida misma, porque esta experiencia está llena de cosas buenas, aunque solo sea lo bueno de una taza de café.",
+        "Así de sencillo. Percibir y apreciar lo bueno de una taza de café hace que nos alegremos de vivir.",
+        "Y cuanto más percibimos y apreciamos de nuestra vida (y de nosotros mismos), más felices somos.",
+        "¿Significa eso que la felicidad en realidad depende de cosas externas, como la taza de café, el sexo o el amor de otra persona?",
+        "No. Tiene que ver con el proceso que ocurre dentro de nosotros. Y ese proceso puede darse pase lo que pase fuera.",
+        "Puede darse incluso sin estímulos externos, porque también hay cosas dentro de nosotros que podemos apreciar."
+      ],
+      "question": "En el tercer paso, ¿qué propone hacer después de fijarnos en el café?",
+      "options": ["Seguir leyendo mientras lo bebemos", "Compararlo con otro café", "Aceptarlo como es y apreciar lo bueno que tiene"],
+      "answer": 2,
+      "evidence": "Tenemos que aceptarlo tal como es y apreciar lo bueno que tiene."
+    },
+    {
+      "number": 46,
+      "passages": [
+        "Quiero insistir en esto. Toda la materia prima que necesitamos para ser felices está dentro de nosotros.",
+        "Las cosas buenas que podemos apreciar para ser felices siempre nos acompañan, ya están ahí.",
+        "Y las herramientas para convertir esa materia prima en felicidad también están dentro de nosotros. Solo tenemos que desarrollarlas.",
+        "Pasos para actuar",
+        "Recuerda esta verdad. Percibir y apreciar lo bueno que hay en cualquier cosa hace que nos alegremos de vivir.",
+        "Y cuanto más percibimos y apreciamos de nuestra vida (y de nosotros mismos), más felices somos."
+      ],
+      "question": "¿Qué tenemos que hacer con las herramientas que describe Babauta?",
+      "options": ["Desarrollarlas", "Buscar a alguien que nos las preste", "Guardarlas para otro momento"],
+      "answer": 0,
+      "evidence": "Solo tenemos que desarrollarlas."
+    },
+    {
+      "number": 47,
+      "passages": [
+        "Encontrar la felicidad en nuestro interior",
+        "Si las fuentes externas de felicidad no son constantes ni fiables, deberíamos mirar en nuestro interior. Pero ¿qué significa eso?",
+        "Significa encontrar alegría en lo increíble que eres, en tu crecimiento constante y en el proceso de aprender,",
+        "en tu aprecio por la vida y por su naturaleza siempre cambiante, en saber apreciar tanto la soledad como la conexión con los demás.",
+        "Todo eso es maravilloso y está dentro de ti en todo momento.",
+        "¿Qué cosas hay dentro de nosotros que podamos apreciar y que nos hagan felices? Algunos ejemplos.",
+        "¿Eres generoso? ¿Amas? ¿Puedes dar amor? ¿Sientes compasión? ¿Se te da bien algo?",
+        "¿Sabes escuchar? ¿Sientes empatía por el dolor ajeno? ¿Aprecias la belleza de la naturaleza, de otras personas? ¿Tienes buenas ideas?"
+      ],
+      "question": "¿Qué dos experiencias invita a apreciar por igual esta página?",
+      "options": ["La victoria y la derrota", "La soledad y la conexión con los demás", "El silencio y la música"],
+      "answer": 1,
+      "evidence": "tanto la soledad como la conexión con los demás"
+    },
+    {
+      "number": 48,
+      "passages": [
+        "¿Eres una persona decidida? ¿Se te dan bien los deportes? ¿Eres una persona creativa?",
+        "Y así sucesivamente. Estas y otras son cualidades internas que tal vez tengas, que puedes apreciar y que pueden hacer que te sientas a gusto contigo.",
+        "Así que el proceso de la felicidad —percibir, apreciar, alegrarse de vivir— puede aplicarse a lo que hay dentro de nosotros, pase lo que pase fuera.",
+        "Podemos aprender a percibir y apreciar lo bueno que hay en nosotros (¡también lo que dista de ser perfecto!) y empezar a querernos.",
+        "Apreciar todo lo que nos rodea",
+        "Pero eso es solo el principio. Lo que llevamos dentro es asombroso, igual que lo que llevan dentro los demás y la vida que nos rodea.",
+        "Puede que sean cosas externas, pero el aprecio que sentimos por ellas (y la felicidad que resulta de ello) nace en nuestro interior.",
+        "Así que la habilidad clave consiste en aprender a percibir, aceptar y apreciar todo lo que nos rodea y a todas las personas que vemos y con quienes nos relacionamos."
+      ],
+      "question": "¿Qué propone el autor respecto a lo que dista de ser perfecto en nosotros?",
+      "options": ["Ocultarlo a todo el mundo", "Esperar a que desaparezca", "Aprender a percibirlo y apreciarlo también"],
+      "answer": 2,
+      "evidence": "Podemos aprender a percibir y apreciar lo bueno que hay en nosotros (¡también lo que dista de ser perfecto!)"
+    }
+  ]
+}

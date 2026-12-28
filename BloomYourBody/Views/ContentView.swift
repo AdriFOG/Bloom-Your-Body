@@ -23,6 +23,16 @@ struct ContentView: View {
     @EnvironmentObject var heroStore: HeroStore
     @EnvironmentObject var notifications: MiniNotificationStore
 
+    private var spellStatus: String {
+        guard let campaign = SpellCampaign.bundled else { return "Lectura no disponible" }
+        let state = store.spell
+        if state.victories.count == campaign.pages.count { return "Colección completada · Lectura libre" }
+        if state.lastVictory >= store.spellDay { return "Reino a salvo · Vuelve otro día" }
+        if state.postponed == store.spellDay { return "Pospuesto · Retomar cuando quieras" }
+        if state.offset > 0 || state.failed { return "Continuar con Mini" }
+        return "Mini · ¡Defiende Oz! · Página \(state.victories.count + 1) de \(campaign.pages.count)"
+    }
+
     var body: some View {
         NavigationStack {
             List {
@@ -58,8 +68,13 @@ struct ContentView: View {
                     } label: {
                         Label("Biblioteca", systemImage: "books.vertical.fill")
                     }
-                    NavigationLink("Hechizo de lectura") {
+                    NavigationLink {
                         ReadingSpellView()
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Label("Hechizo de lectura", systemImage: "wand.and.stars")
+                            Text(spellStatus).font(.subheadline).foregroundStyle(.secondary)
+                        }
                     }
                     Toggle("Avisos de Mini", isOn: Binding(
                         get: { notifications.enabled },
@@ -90,6 +105,9 @@ struct ContentView: View {
                 }
             }
             .onAppear { notifications.refresh() }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+                store.checkAndResetIfNewDay()
+            }
         }
     }
 }

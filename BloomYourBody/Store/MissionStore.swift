@@ -1,15 +1,41 @@
 import Foundation
 import Combine
 
+// Saved in the same v1 snapshot as missions and XP. Dates are local civil
+// dates, independent of the clock used to measure a gesture.
+struct SpellProgress: Codable, Equatable {
+    var victories: [String] = []
+    var lastVictory = 0
+    var pageID: String?
+    var offset = 0
+    var hearts = 3
+    var faults = 0
+    var misses = 0
+    var failed = false
+    var reviewing = false
+    var postponed = 0
+
+    static func dayKey(_ date: Date, zone: TimeZone = .current) -> Int {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return (parts.year ?? 0) * 10000 + (parts.month ?? 0) * 100 + (parts.day ?? 0)
+    }
+}
+
 @MainActor
 class MissionStore: ObservableObject {
     @Published private(set) var missions: [Mission] = []
     @Published private(set) var totalXP: Int = 0
     
+    @Published private(set) var spell = SpellProgress()
+    @Published private(set) var spellDay = 0
+
     private struct Progress: Codable {
         let missions: [Mission]
         let totalXP: Int
         let day: Date
+        let spell: SpellProgress?
     }
 
     private let defaults: UserDefaults
@@ -36,6 +62,7 @@ class MissionStore: ObservableObject {
             missions = progress.missions
             totalXP = progress.totalXP
             day = progress.day
+            spell = progress.spell ?? SpellProgress()
         } else {
             // Conserva el progreso de las instalaciones anteriores.
             totalXP = defaults.integer(forKey: "bloom_total_xp")
@@ -57,6 +84,24 @@ class MissionStore: ObservableObject {
         save()
     }
 
+    // Award only on the transition to a new victory, in one save with XP.
+    @discardableResult
+    func recordSpell(_ updated: SpellProgress, winning pageID: String? = nil) -> Bool {
+        guard updated.victories == spell.victories, updated.lastVictory == spell.lastVictory else { return false }
+        var next = updated
+        if let pageID {
+            let today = SpellProgress.dayKey(now())
+            guard pageID == spell.pageID, spell.lastVictory < today,
+                  !spell.victories.contains(pageID) else { return false }
+            next.victories.append(pageID)
+            next.lastVictory = today
+            totalXP += 30
+        }
+        spell = next
+        save()
+        return true
+    }
+
     func toggleMission(_ mission: Mission) {
         checkAndResetIfNewDay()
         // Ignora eventos repetidos de una fila que ya cambió o pertenece a ayer.
@@ -68,6 +113,8 @@ class MissionStore: ObservableObject {
 
     func checkAndResetIfNewDay() {
         let current = now()
+        let localDay = SpellProgress.dayKey(current)
+        if spellDay != localDay { spellDay = localDay }
         guard Calendar.current.compare(day, to: current, toGranularity: .day) == .orderedAscending else {
             return
         }
@@ -92,7 +139,7 @@ class MissionStore: ObservableObject {
     }
     
     private func save() {
-        let progress = Progress(missions: missions, totalXP: totalXP, day: day)
+        let progress = Progress(missions: missions, totalXP: totalXP, day: day, spell: spell)
         if let data = try? JSONEncoder().encode(progress) {
             defaults.set(data, forKey: progressKey)
         }

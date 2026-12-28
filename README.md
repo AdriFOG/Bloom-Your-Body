@@ -9,7 +9,7 @@ App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
 - Misiones fáciles en 3 categorías: **Salud**, **Higiene** y **Tareas**
 - Marcar / desmarcar misiones (+10 XP o -10 XP)
 - Subir de nivel cada 100 XP; faltar un día no baja de nivel
-- Hechizo de lectura contra el Comandante de la Pereza, con velocidad ajustable
+- Hechizo diario opcional de Mini contra el Comandante de la Pereza y el Rey Demonio, con lectura por tramos o trazado
 - Avisos locales de Mini, que se pueden apagar
 - Persistencia local (UserDefaults)
 - Las misiones se reinician automáticamente cada día
@@ -38,7 +38,9 @@ App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
 
 ## Biblioteca
 
-En **Aventura → Biblioteca** se encuentran los libros de Leo Babauta, las lecturas de Mini y las guías oficiales. También se puede entrar desde cada categoría de misiones. Las lecturas breves funcionan desde la primera apertura sin internet. Los libros completos están en inglés y se descargan al abrirlos. Leer es opcional y no cambia los XP.
+En **Aventura → Biblioteca** se encuentran los libros de Leo Babauta, las lecturas de Mini y las guías oficiales. También se puede entrar desde cada categoría de misiones. Las lecturas breves funcionan desde la primera apertura sin internet. Los libros completos están en inglés y se descargan al abrirlos. La lectura libre es opcional y no cambia los XP.
+
+En **Aventura → Hechizo de lectura**, Mini ofrece una serie de cinco páginas traducidas de Leo Babauta. Cada victoria da 30 XP una sola vez, con un máximo de una página al día. Se puede posponer, releer y usar el modo sin trazado. Solo avanzar demasiado rápido al trazar cuesta un corazón del combate.
 
 [Fuentes, permisos, etiquetas de integración y pruebas de la rama feature/biblioteca](BIBLIOTECA.md)
 

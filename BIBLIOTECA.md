@@ -61,3 +61,46 @@ La prueba Swift carga el recurso mediante Bundle.main y ejecuta la lógica de se
 3. Con red abrir cada libro, mover el control de página y regresar. Desde un relato consultar un capítulo distinto. Volver y usar Continuar leyendo. Debe aparecer la página marcada antes de la consulta.
 4. Activar modo avión, cerrar y abrir la app. Revisar los tres libros, las guías en caché y las lecturas integradas. Un original aún no descargado debe permitir reintentar sin perder el relato.
 5. Revisar portada, texto grande, VoiceOver, zoom y navegación PDFKit en pantalla pequeña. Confirmar que interrumpir una descarga, recibir HTML o quedarse sin espacio no reemplaza una copia válida ni cambia los XP.
+
+## Hechizo diario de lectura
+
+**Aventura → Hechizo de lectura** abre una actividad opcional de Mini. La primera colección incluye cinco páginas consecutivas de [The Little Book of Contentment](https://zenhabits.net/little-book/) de Leo Babauta. Se cuenta la portada del [PDF original](https://zenhabits.s3.amazonaws.com/Little%20Book%20of%20Contentment.pdf) como página 1. La página 2 autoriza expresamente la reutilización del texto. Las autorizaciones generales del autor están enlazadas arriba. Las traducciones al español, las preguntas y la narración del combate son de Bloom. Se adaptaron saltos de línea, viñetas y puntuación al formato por tramos. Son ideas del autor para reflexionar, sin finalidad clínica.
+
+| Página | Respuesta contrastada con el original |
+|---|---|
+| 44 | Entre el café y la felicidad hay un proceso en el cerebro. |
+| 45 | El tercer paso consiste en aceptar el café como es y apreciar lo bueno. |
+| 46 | Las herramientas interiores se desarrollan. |
+| 47 | Se pueden apreciar tanto la soledad como la conexión con otras personas. |
+| 48 | También se puede apreciar lo imperfecto en uno mismo. |
+
+El paquete incluye `spell-pages.json`. Se coteja la edición por identificador y SHA-256 con el catálogo integrado. Cada pregunta incluye tres alternativas, un índice de respuesta y una frase de la traducción que respalda la solución. No se generan preguntas al vuelo. El evento funciona sin PDF ni conexión. Tras la quinta victoria termina la colección. Las selecciones futuras requieren revisión editorial, identificadores estables y actualización explícita de las pruebas y del intervalo admitido.
+
+### Trazado, ritmo y guardado
+
+El lienzo mide los rectángulos de cada palabra. Solo avanza en orden. Para compensar muestras táctiles espaciadas acepta hasta dos palabras intermedias entre dos puntos consecutivos de una misma línea. Un salto entre líneas exige tocar la primera palabra pendiente. Al levantar el dedo se pierde únicamente el punto de enlace. Las pausas, los movimientos fuera de orden o fuera del papel y la relectura no consumen margen.
+
+El margen inicial es de diez palabras. Cada palabra nueva gasta una unidad y el tiempo monotónico entre avances repone hasta diez. Los límites sostenidos son 330, 450 y 600 palabras por minuto en Calma, Normal y Ágil. No hay velocidad mínima ni cuenta atrás. Solo desbordar el margen por exceso de ritmo resta un corazón y reinicia el tramo actual. Se empieza con tres corazones. Tras agotar los tres, reintentar los repone sin coste. El modo por tramos, automático con VoiceOver y seleccionable a mano, conserva el mismo premio y pregunta sin medir el gesto. Este sistema mide trazado y comprensión puntual. No comprueba que alguien haya leído cada palabra.
+
+El campo opcional `spell` de `bloom_progress_v1` comparte una escritura con los XP de MissionStore. Guarda la página, el número de palabras, los corazones, fallos, errores de pregunta, revisión, aplazamiento, victorias y última fecha premiada. No se guardan coordenadas ni tiempos de contacto. La página pendiente sigue disponible al día siguiente. Se conceden 30 XP una vez por página, como máximo una victoria por fecha civil local. Se exige una fecha posterior a la última victoria incluso tras retroceder el reloj. Sin servidor no se puede distinguir un adelanto manual de fecha de un día real. Borrar los datos de la app elimina el historial local.
+
+### Integración con feature/habitos
+
+La entrada sigue siendo `ReadingSpellView()` con los objetos compartidos MissionStore y HeroStore. Hábitos puede enlazar esa vista y consultar el estado de MissionStore. Debe conservar el campo opcional `spell` al migrar el guardado. La transición `MissionStore.play` resuelve las respuestas. Solo MissionStore concede el premio. No marcar una misión ni conceder XP adicionales desde hábitos. Las etiquetas de Mini de la tabla anterior quedan independientes. «Seguir leyendo» abre BookReader en la página siguiente del PDF en inglés con `jump`, conserva el marcador y el último libro y no adelanta el evento. El PDF necesita red la primera vez.
+
+### Comprobaciones del evento
+
+Desde la raíz, con Python 3 y el intérprete Swift 6 en PATH, ejecutar las pruebas con preferencias aisladas. La segunda orden requiere PyMuPDF y el PDF del autor.
+
+    python3 Tests/check_spell.py
+    python3 Tests/check_spell.py --pdf /ruta/contentment.pdf
+
+El script comprueba la ruta de navegación estáticamente e interpreta la lógica de producción y las regresiones de misiones. Para las búsquedas de Bundle.main usa la carpeta Resources, ya que el ejecutable es el intérprete. En Linux se sustituye la observación de Combine. El guardado sí usa UserDefaults. Las pruebas de geometría inyectan rectángulos sintéticos.
+
+### Pendiente en iPhone
+
+1. Usar una instalación de prueba con progreso previo. Anotar XP, misiones y marcador. En modo avión abrir Aventura → Hechizo de lectura sin descargar el libro. Verificar aviso, fuente y dibujo del héroe. Posponer y reabrir.
+2. Recorrer palabras largas y cortas, levantar el dedo, volver atrás, cruzar líneas, detenerse varios minutos, rotar y suspender la app. Comprobar subrayado, dorado, desplazamiento por los márgenes, restauración y ausencia de daño. Probar una pantalla pequeña y texto grande.
+3. Avanzar muy rápido en orden durante más de diez palabras. Verificar el fallo de ritmo, la pérdida de un corazón y la repetición exclusiva del tramo. Cerrar y abrir antes de reintentar. Repetir hasta recuperar los tres corazones.
+4. Probar VoiceOver, Reducir movimiento y el control por tramos. Fallar la pregunta, releer y acertar. Comprobar golpe final, 30 XP una vez, sin cambios en las filas de misiones. Volver a entrar el mismo día.
+5. Abrir «Seguir leyendo» con y sin copia del original. Revisar paginación libre y marcador previo. Comprobar una transición de fecha local con un combate pendiente y otra tras ganar. Tras la quinta victoria debe mostrarse el final de la colección.
