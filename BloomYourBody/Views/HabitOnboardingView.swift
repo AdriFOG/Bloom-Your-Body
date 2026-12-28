@@ -3,6 +3,7 @@ import SwiftUI
 struct HabitOnboardingView: View {
     @EnvironmentObject var store: MissionStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
     var reopening: Bool = false
     var embedsNavigation: Bool = true
 
@@ -27,6 +28,19 @@ struct HabitOnboardingView: View {
                 content
             }
         }
+    }
+
+    // Fixed light backgrounds were unreadable with the system dark appearance.
+    private var pageBackground: Color {
+        colorScheme == .dark ? Color(hex: "#152821") : Color(hex: "#e8f4ea")
+    }
+
+    private var cardBackground: Color {
+        colorScheme == .dark ? Color(hex: "#203b30") : Color.white.opacity(0.8)
+    }
+
+    private var borderColor: Color {
+        colorScheme == .dark ? Color(hex: "#86d7ad") : Color(hex: "#1f7a55")
     }
 
     private var content: some View {
@@ -55,9 +69,12 @@ struct HabitOnboardingView: View {
             }
             .padding(16)
         }
-        .background(Color(hex: "#e8f4ea").ignoresSafeArea())
+        .background(pageBackground.ignoresSafeArea())
         .navigationTitle(reopening ? "Charla con Mini" : "El camino empieza aquí")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(pageBackground, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarColorScheme(colorScheme, for: .navigationBar)
     }
 
     private var miniLine: String {
@@ -86,13 +103,15 @@ struct HabitOnboardingView: View {
                 } label: {
                     HStack {
                         Image(systemName: isSelected(option.id) ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(borderColor)
                         Text(option.label)
+                            .foregroundStyle(.primary)
                             .multilineTextAlignment(.leading)
                         Spacer()
                     }
                     .padding(10)
-                    .background(Color.white.opacity(0.8))
-                    .overlay(Rectangle().stroke(Color(hex: "#1f7a55"), lineWidth: isSelected(option.id) ? 3 : 1))
+                    .background(cardBackground)
+                    .overlay(Rectangle().stroke(borderColor, lineWidth: isSelected(option.id) ? 3 : 1))
                 }
                 .buttonStyle(.plain)
             }
@@ -130,7 +149,7 @@ struct HabitOnboardingView: View {
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(10)
-                            .background(Color.white.opacity(0.8))
+                            .background(cardBackground)
                         }
                         .buttonStyle(.plain)
                     }
@@ -176,7 +195,7 @@ struct HabitOnboardingView: View {
                         }
                     }
                     .padding(10)
-                    .background(Color.white.opacity(0.8))
+                    .background(cardBackground)
                 }
             }
         }
