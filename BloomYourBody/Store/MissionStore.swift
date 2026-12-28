@@ -72,15 +72,16 @@ class MissionStore: ObservableObject {
 
     private func defaultMissions() -> [Mission] {
         [
-            Mission(title: "Beber 2 litros de agua", category: .salud),
-            Mission(title: "Caminar 30 minutos", category: .salud),
+            Mission(title: "Beber un vaso de agua", category: .salud),
+            Mission(title: "Dar un paseo corto", category: .salud),
             Mission(title: "Comer una fruta", category: .salud),
-            Mission(title: "Ducharse", category: .higiene),
-            Mission(title: "Cepillarse los dientes (mañana y noche)", category: .higiene),
-            Mission(title: "Lavarse las manos antes de comer", category: .higiene),
+            Mission(title: "Lavarse la cara", category: .higiene),
+            Mission(title: "Cepillarse los dientes", category: .higiene),
+            Mission(title: "Lavarse las manos", category: .higiene),
             Mission(title: "Hacer la cama", category: .tareas),
-            Mission(title: "Ordenar el escritorio", category: .tareas),
-            Mission(title: "Preparar la ropa para mañana", category: .tareas)
+            Mission(title: "Abrir la ventana un momento", category: .tareas),
+            Mission(title: "Guardar una cosa en su sitio", category: .tareas),
+            Mission(title: "Saludar a Mini al empezar el día", category: .tareas)
         ]
     }
     
