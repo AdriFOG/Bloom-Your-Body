@@ -32,3 +32,21 @@ jobs:
         suite="com.adri.BloomYourBody.tests.$(uuidgen)"
         "$RUNNER_TEMP/check-missions" "$suite" write
         "$RUNNER_TEMP/check-missions" "$suite" read
+
+    - name: Package unsigned iPhone IPA
+      run: |
+        xcodebuild -project BloomYourBody.xcodeproj -scheme BloomYourBody \
+          -configuration Release -destination 'generic/platform=iOS' \
+          -derivedDataPath "$RUNNER_TEMP/device" CODE_SIGNING_ALLOWED=NO -quiet build
+        mkdir Payload
+        ditto "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/BloomYourBody.app" Payload/BloomYourBody.app
+        test -x Payload/BloomYourBody.app/BloomYourBody
+        xcrun lipo -verify_arch arm64 Payload/BloomYourBody.app/BloomYourBody
+        zip -qry BloomYourBody-1.0-unsigned.ipa Payload
+        shasum -a 256 BloomYourBody-1.0-unsigned.ipa
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: BloomYourBody-iOS
+        path: BloomYourBody-1.0-unsigned.ipa
+        if-no-files-found: error
