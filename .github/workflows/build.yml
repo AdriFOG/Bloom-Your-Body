@@ -45,6 +45,12 @@ jobs:
           Tests/HeroStoreChecks.swift -o "$RUNNER_TEMP/check-hero"
         "$RUNNER_TEMP/check-hero"
 
+    - name: Check reading spell retry
+      run: |
+        swiftc BloomYourBody/Models/ReadingSpell.swift \
+          Tests/ReadingSpellChecks.swift -o "$RUNNER_TEMP/check-spell"
+        "$RUNNER_TEMP/check-spell"
+
     - name: Package unsigned iPhone IPA
       run: |
         xcodebuild -project BloomYourBody.xcodeproj -scheme BloomYourBody \

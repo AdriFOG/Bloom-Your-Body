@@ -51,6 +51,12 @@ struct ContentView: View {
                         .foregroundStyle(.secondary)
                 }
 
+                Section("Aventura") {
+                    NavigationLink("Hechizo de lectura") {
+                        ReadingSpellView()
+                    }
+                }
+
                 ForEach(Mission.Category.allCases, id: \.self) { category in
                     Section(category.rawValue) {
                         ForEach(store.missions.filter { $0.category == category }) { mission in

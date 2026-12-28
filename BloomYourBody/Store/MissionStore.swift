@@ -51,6 +51,12 @@ class MissionStore: ObservableObject {
         checkAndResetIfNewDay()
     }
 
+    func addXP(_ amount: Int) {
+        guard amount > 0 else { return }
+        totalXP += amount
+        save()
+    }
+
     func toggleMission(_ mission: Mission) {
         checkAndResetIfNewDay()
         // Ignora eventos repetidos de una fila que ya cambió o pertenece a ayer.
