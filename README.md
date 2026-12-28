@@ -29,6 +29,6 @@ App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
 - `BloomYourBody/Resources/` — `dark.mp3`, `music.mp3` y la fuente VT323
 - `prototipo/` — HTML y audio de referencia de la intro
 
-Rama de desarrollo: **base**
+Rama de desarrollo: **v1**
 
 El workflow de GitHub Actions está en `.github/workflows/build.yml`.

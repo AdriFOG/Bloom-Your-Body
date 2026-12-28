@@ -2,7 +2,7 @@ name: Build iOS App
 
 on:
   push:
-    branches: [ base, main, intro ]
+    branches: [ base, main, intro, v1 ]
   pull_request:
     branches: [ base, main ]
 
