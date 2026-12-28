@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 enum ReadingSpeed: String, CaseIterable, Identifiable {
