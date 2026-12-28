@@ -1,0 +1,26 @@
+name: Build iOS App
+
+on:
+  push:
+    branches: [ base, main ]
+  pull_request:
+    branches: [ base, main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Select Xcode
+      run: sudo xcode-select -s /Applications/Xcode.app
+    
+    - name: Build
+      run: |
+        xcodebuild \
+          -project BloomYourBody.xcodeproj \
+          -scheme BloomYourBody \
+          -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
+          -quiet \
+          build
