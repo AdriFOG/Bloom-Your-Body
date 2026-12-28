@@ -39,6 +39,12 @@ jobs:
           Tests/IntroAcceptanceChecks.swift -o "$RUNNER_TEMP/check-intro"
         "$RUNNER_TEMP/check-intro"
 
+    - name: Check hero creator and flower stages
+      run: |
+        swiftc BloomYourBody/Models/Hero.swift BloomYourBody/Store/HeroStore.swift \
+          Tests/HeroStoreChecks.swift -o "$RUNNER_TEMP/check-hero"
+        "$RUNNER_TEMP/check-hero"
+
     - name: Package unsigned iPhone IPA
       run: |
         xcodebuild -project BloomYourBody.xcodeproj -scheme BloomYourBody \

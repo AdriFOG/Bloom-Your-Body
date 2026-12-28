@@ -20,6 +20,10 @@
 		A1000000000000000000000B /* music.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* music.mp3 */; };
 		A1000000000000000000000C /* dark.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* dark.mp3 */; };
 		A1000000000000000000000D /* VT323-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* VT323-Regular.ttf */; };
+		A1000000000000000000000E /* Hero.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* Hero.swift */; };
+		A10000000000000000000010 /* HeroStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* HeroStore.swift */; };
+		A10000000000000000000012 /* HeroSpriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* HeroSpriteView.swift */; };
+		A10000000000000000000013 /* HeroCreatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* HeroCreatorView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,6 +40,10 @@
 		A2000000000000000000000B /* music.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = music.mp3; sourceTree = "<group>"; };
 		A2000000000000000000000C /* dark.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = dark.mp3; sourceTree = "<group>"; };
 		A2000000000000000000000D /* VT323-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "VT323-Regular.ttf"; sourceTree = "<group>"; };
+		A2000000000000000000000E /* Hero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hero.swift; sourceTree = "<group>"; };
+		A20000000000000000000010 /* HeroStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000012 /* HeroSpriteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroSpriteView.swift; sourceTree = "<group>"; };
+		A20000000000000000000013 /* HeroCreatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCreatorView.swift; sourceTree = "<group>"; };
 		A30000000000000000000001 /* BloomYourBody.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BloomYourBody.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -75,6 +83,7 @@
 			isa = PBXGroup;
 			children = (
 				A20000000000000000000002 /* Mission.swift */,
+				A2000000000000000000000E /* Hero.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -83,6 +92,7 @@
 			isa = PBXGroup;
 			children = (
 				A20000000000000000000003 /* MissionStore.swift */,
+				A20000000000000000000010 /* HeroStore.swift */,
 			);
 			path = Store;
 			sourceTree = "<group>";
@@ -91,6 +101,8 @@
 			isa = PBXGroup;
 			children = (
 				A20000000000000000000004 /* ContentView.swift */,
+				A20000000000000000000012 /* HeroSpriteView.swift */,
+				A20000000000000000000013 /* HeroCreatorView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -193,6 +205,10 @@
 				A10000000000000000000008 /* IntroScene.swift in Sources */,
 				A10000000000000000000009 /* IntroController.swift in Sources */,
 				A1000000000000000000000A /* IntroView.swift in Sources */,
+				A1000000000000000000000E /* Hero.swift in Sources */,
+				A10000000000000000000010 /* HeroStore.swift in Sources */,
+				A10000000000000000000012 /* HeroSpriteView.swift in Sources */,
+				A10000000000000000000013 /* HeroCreatorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

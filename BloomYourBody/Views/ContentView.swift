@@ -8,7 +8,7 @@ extension Mission.Category {
         case .tareas: return .orange
         }
     }
-    
+
     var icon: String {
         switch self {
         case .salud: return "heart.fill"
@@ -20,30 +20,37 @@ extension Mission.Category {
 
 struct ContentView: View {
     @EnvironmentObject var store: MissionStore
-    
+    @EnvironmentObject var heroStore: HeroStore
+
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    HStack {
-                        VStack(alignment: .leading) {
-                            Text("Nivel \(store.level)")
+                    HStack(alignment: .center, spacing: 16) {
+                        HeroSpriteView(hero: heroStore.hero, level: store.level, showBrooch: true)
+                            .frame(width: 96, height: 128)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(heroStore.hero.name)
                                 .font(.title2.bold())
+                            Text("Nivel \(store.level) · \(BloomStage(level: store.level).rawValue)")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.purple)
+                            ProgressView(value: Double(store.xpInCurrentLevel), total: 100)
+                                .tint(.purple)
                             Text("\(store.xpInCurrentLevel) / 100 XP")
-                                .font(.subheadline)
+                                .font(.subheadline.monospacedDigit())
+                            Text("\(store.totalXP) XP en total")
+                                .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
-                        Spacer()
-                        Text("\(store.totalXP) XP total")
-                            .font(.headline)
-                            .foregroundStyle(.purple)
                     }
-                    .padding(.vertical, 4)
-                    
-                    ProgressView(value: Double(store.xpInCurrentLevel), total: 100)
-                        .tint(.purple)
+                    .padding(.vertical, 6)
+
+                    Text("Mini: Cada hábito hace crecer tu broche de flor.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }
-                
+
                 ForEach(Mission.Category.allCases, id: \.self) { category in
                     Section(category.rawValue) {
                         ForEach(store.missions.filter { $0.category == category }) { mission in
@@ -67,21 +74,21 @@ struct ContentView: View {
 struct MissionRow: View {
     let mission: Mission
     @EnvironmentObject var store: MissionStore
-    
+
     var body: some View {
         HStack {
             Image(systemName: mission.isCompleted ? "checkmark.circle.fill" : "circle")
                 .foregroundStyle(mission.isCompleted ? Color.green : Color.secondary)
                 .font(.title3)
-            
+
             VStack(alignment: .leading, spacing: 2) {
                 Text(mission.title)
                     .strikethrough(mission.isCompleted)
                     .foregroundStyle(mission.isCompleted ? .secondary : .primary)
             }
-            
+
             Spacer()
-            
+
             Text("+10 XP")
                 .font(.caption)
                 .foregroundStyle(mission.category.color)
@@ -96,4 +103,5 @@ struct MissionRow: View {
 #Preview {
     ContentView()
         .environmentObject(MissionStore())
+        .environmentObject(HeroStore())
 }
