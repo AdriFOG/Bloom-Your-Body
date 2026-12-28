@@ -12,9 +12,13 @@ struct MissionStoreChecks {
 
         if CommandLine.arguments[2] == "write" {
             let store = MissionStore(defaults: defaults) { time }
-            store.completeOnboarding(selectedIDs: HabitCatalog.defaultActiveIDs)
+            store.skipOnboarding()
             precondition(store.catalog.count == 20)
-            precondition(store.activeHabits.count == 3)
+            precondition(store.activeHabits.count == 6)
+            store.applyAssignedHabits([
+                "salud.agua", "higiene.bucal", "autoestima.micrologros",
+                "salud.sueno", "higiene.piel", "psicologia.emocion"
+            ])
             precondition(store.totalXP == 0)
             precondition(store.level == 1)
             store.completeHabit("salud.agua", minimum: false)
@@ -29,7 +33,7 @@ struct MissionStoreChecks {
             store.toggleMission(store.missions[0])
             precondition(store.totalXP == 40)
             precondition(defaults.synchronize())
-            print("PASS: unique XP, minimum version and three starter habits")
+            print("PASS: unique XP, minimum version and six starter habits")
             return
         }
 

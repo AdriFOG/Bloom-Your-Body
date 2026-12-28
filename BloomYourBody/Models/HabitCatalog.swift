@@ -1,8 +1,8 @@
 import Foundation
 
 enum HabitCatalog {
-    static let defaultActiveIDs = ["salud.agua", "higiene.bucal", "autoestima.micrologros"]
-    static let maxActive = 5
+    static var defaultActiveIDs: [String] { HabitAssigner.assign(.skip) }
+    static let maxActive = 8
     static let leftoverTareaTitle = "Saludar a Mini al empezar el día"
     static let leftoverTareaKeyPrefix = "tareas.saludo"
 

@@ -117,14 +117,31 @@ class MissionStore: ObservableObject {
     }
 
     func completeOnboarding(selectedIDs: [String]) {
-        let unique = Array(Set(selectedIDs)).filter { HabitCatalog.chain(id: $0) != nil }
-        let chosen = unique.isEmpty ? HabitCatalog.defaultActiveIDs : Array(unique.prefix(HabitCatalog.maxActive))
+        applyAssignedHabits(selectedIDs)
+        onboardingCompleted = true
+        state.onboardingCompleted = true
+        saveHabits()
+        publish()
+    }
+
+    func skipOnboarding() {
+        completeOnboarding(selectedIDs: HabitAssigner.assign(.skip))
+    }
+
+    func applyAssignedHabits(_ selectedIDs: [String]) {
+        let unique = selectedIDs.filter { HabitCatalog.chain(id: $0) != nil }
+        var chosen: [String] = []
+        for id in unique where !chosen.contains(id) {
+            chosen.append(id)
+        }
+        if chosen.isEmpty {
+            chosen = HabitAssigner.assign(.skip)
+        }
+        chosen = Array(chosen.prefix(HabitCatalog.maxActive))
         for index in habits.indices {
             habits[index].isActive = chosen.contains(habits[index].chainID)
         }
-        onboardingCompleted = true
         state.habits = habits
-        state.onboardingCompleted = true
         saveHabits()
         publish()
     }

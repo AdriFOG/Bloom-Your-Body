@@ -29,6 +29,7 @@ jobs:
       run: |
         swiftc BloomYourBody/Models/Mission.swift BloomYourBody/Models/Habit.swift \
           BloomYourBody/Models/HabitCatalog.swift BloomYourBody/Models/GardenFlower.swift \
+          BloomYourBody/Models/HabitAssigner.swift \
           BloomYourBody/Store/MissionStore.swift Tests/MissionStoreChecks.swift \
           -o "$RUNNER_TEMP/check-missions"
         suite="com.adri.BloomYourBody.tests.$(uuidgen)"
@@ -39,9 +40,17 @@ jobs:
       run: |
         swiftc BloomYourBody/Models/Mission.swift BloomYourBody/Models/Habit.swift \
           BloomYourBody/Models/HabitCatalog.swift BloomYourBody/Models/GardenFlower.swift \
+          BloomYourBody/Models/HabitAssigner.swift \
           BloomYourBody/Store/MissionStore.swift Tests/HabitStoreChecks.swift \
           -o "$RUNNER_TEMP/check-habits"
         "$RUNNER_TEMP/check-habits"
+
+    - name: Check Mini talk assignment of six starter habits
+      run: |
+        swiftc BloomYourBody/Models/Habit.swift BloomYourBody/Models/HabitCatalog.swift \
+          BloomYourBody/Models/HabitAssigner.swift Tests/HabitAssignerChecks.swift \
+          -o "$RUNNER_TEMP/check-assigner"
+        "$RUNNER_TEMP/check-assigner"
 
     - name: Check intro acceptance persistence
       run: |

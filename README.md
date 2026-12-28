@@ -8,7 +8,8 @@ App iOS en SwiftUI para completar hábitos, ganar XP y subir de nivel.
 - Creador de héroe en pixel art, con broche de flor que crece según el nivel
 - 20 cadenas de hábitos en cinco áreas: **Salud**, **Higiene**, **Autoestima**, **Economía** y **Psicología**
 - Cada cadena tiene tres etapas: Fácil de empezar → Moderado → Avanzado
-- Al inicio hay 3 hábitos activos; el catálogo permite activar, pausar o cambiar cadenas sin castigo
+- Mini hace una charla de 6 preguntas y asigna 6 hábitos iniciales; se puede saltar o repetir desde el catálogo
+- El catálogo permite activar, pausar o cambiar cadenas sin castigo, hasta 8 hábitos activos
 - Cadencias diaria, semanal, mensual y cuando ocurra
 - 10 XP por misión y 100 XP por nivel; faltar un día no baja de nivel
 - Jardín de Oz con una flor distinta por cada hábito conquistado

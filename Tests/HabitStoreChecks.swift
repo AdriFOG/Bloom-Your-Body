@@ -23,11 +23,16 @@ struct HabitStoreChecks {
         precondition(Set(HabitCatalog.chains.map(\.pillar)).count == 5)
         precondition(GardenFlower.all.count == 20)
         precondition(Set(GardenFlower.all.map(\.shape)).count == 20)
-        precondition(store.activeHabits.count == 3)
+        precondition(store.activeHabits.count == 6)
         precondition(!store.onboardingCompleted)
-        store.completeOnboarding(selectedIDs: ["salud.agua", "higiene.bucal", "autoestima.micrologros"])
+        store.skipOnboarding()
         precondition(store.onboardingCompleted)
-        print("PASS: catalog of 20 chains, five pillars and three starter habits")
+        precondition(store.activeHabits.count == 6)
+        store.applyAssignedHabits([
+            "salud.agua", "higiene.bucal", "autoestima.micrologros",
+            "economia.ahorro", "economia.organizacion", "psicologia.respiracion"
+        ])
+        print("PASS: catalog of 20 chains, five pillars and six starter habits")
 
         store.completeHabit("salud.agua", minimum: false)
         precondition(store.totalXP == 10)
@@ -107,6 +112,25 @@ struct HabitStoreChecks {
         precondition(store.masteredFlowers.contains { $0.chainID == "salud.agua" })
         precondition(store.cosmeticRewards.contains(GardenFlower.rewardID(for: "salud.agua")))
         print("PASS: a conquered habit plants its distinct garden flower")
+
+        let xpBeforeTalk = store.totalXP
+        let flowersBeforeTalk = store.cosmeticRewards
+        store.applyAssignedHabits(HabitAssigner.assign(.skip))
+        precondition(store.totalXP == xpBeforeTalk)
+        precondition(store.cosmeticRewards == flowersBeforeTalk)
+        precondition(store.activeHabits.count == 6)
+        precondition(store.setActive("salud.sueno", active: true) || store.activeHabits.contains { $0.chainID == "salud.sueno" })
+        var activated = store.activeHabits.count
+        for chain in HabitCatalog.chains where activated < HabitCatalog.maxActive {
+            if store.setActive(chain.id, active: true) {
+                activated = store.activeHabits.count
+            }
+        }
+        precondition(store.activeHabits.count == 8)
+        precondition(!store.setActive(HabitCatalog.chains.first { chain in
+            !store.activeHabits.contains { $0.chainID == chain.id }
+        }!.id, active: true))
+        print("PASS: reopening Mini talk keeps XP and flowers, and the active cap is 8")
     }
 
     @MainActor

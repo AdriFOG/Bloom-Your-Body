@@ -11,6 +11,9 @@ struct HabitCatalogView: View {
                 Text("Activos: \(store.activeHabits.count) de \(HabitCatalog.maxActive)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                NavigationLink("Hablar con Mini otra vez") {
+                    HabitOnboardingView(reopening: true, embedsNavigation: false)
+                }
             }
 
             ForEach(HabitPillar.allCases) { pillar in
