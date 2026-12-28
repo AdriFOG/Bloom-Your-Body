@@ -11,6 +11,7 @@ App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
 - Las misiones se reinician automáticamente cada día
 - Sin cuentas ni servidor
 - Textos en español
+- Intro cinematográfica la primera vez que se acepta entrar al mundo de Oz
 
 ## Cómo abrir el proyecto
 
@@ -24,6 +25,9 @@ App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
 - `BloomYourBody/Models/Mission.swift` — Modelo de misión
 - `BloomYourBody/Store/MissionStore.swift` — Lógica, XP, niveles y persistencia
 - `BloomYourBody/Views/ContentView.swift` — Interfaz principal
+- `BloomYourBody/Intro/` — Intro SwiftUI (escenas, audio, háptica, Saltar y Silenciar)
+- `BloomYourBody/Resources/` — `dark.mp3`, `music.mp3` y la fuente VT323
+- `prototipo/` — HTML y audio de referencia de la intro
 
 Rama de desarrollo: **base**
 
