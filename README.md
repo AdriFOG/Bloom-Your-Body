@@ -43,3 +43,5 @@ En **Aventura → Biblioteca** se encuentran los libros de Leo Babauta, las lect
 [Fuentes, permisos, etiquetas de integración y pruebas de la rama feature/biblioteca](BIBLIOTECA.md)
 
 El workflow de GitHub Actions está en `.github/workflows/build.yml`.
+
+Para probar la biblioteca por separado, descarga el artefacto `BloomYourBody-iOS` de la ejecución exitosa de `feature/biblioteca` en Actions. Descomprime el ZIP e instala la IPA sin firmar con tu método de firma habitual. Consulta [las pruebas en iPhone](BIBLIOTECA.md#pendiente-en-iphone-o-simulador) antes de integrar la rama de hábitos.
