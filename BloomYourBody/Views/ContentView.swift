@@ -72,6 +72,12 @@ struct ContentView: View {
                         ForEach(store.missions.filter { $0.category == category }) { mission in
                             MissionRow(mission: mission)
                         }
+                        NavigationLink {
+                            MiniReadingList(category: category)
+                        } label: {
+                            Label("Leer con Mini · \(category.rawValue)", systemImage: "text.book.closed")
+                                .font(.subheadline).foregroundStyle(.purple)
+                        }
                     }
                 }
             }

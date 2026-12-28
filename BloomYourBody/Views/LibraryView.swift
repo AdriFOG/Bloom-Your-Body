@@ -1,32 +1,15 @@
 import SwiftUI
 import PDFKit
+import CryptoKit
 
-private struct Book: Codable, Identifiable {
-    let id, topic, title, author: String
-    let start: Int
-    let url: URL
-
-    var bookmark: String { "library.page." + id }
-
-    static let catalog = URL(string: "https://raw.githubusercontent.com/AdriFOG/Bloom-Your-Body/refs/heads/feature/biblioteca/BloomYourBody/Resources/library.json")!
-
-    static func decode(_ data: Data?) -> [Book]? {
-        guard let data, data.count <= 512_000,
-              let items = try? JSONDecoder().decode([Book].self, from: data),
-              !items.isEmpty, Set(items.map(\.id)).count == items.count,
-              items.allSatisfy({ book in
-                  book.url.scheme == "https" && book.url.host != nil &&
-                  book.id.range(of: "^[A-Za-z0-9_-]{1,64}$", options: .regularExpression) != nil &&
-                  !book.title.isEmpty && book.start > 0
-              }) else { return nil }
-        return items
-    }
-
-    static var local: [Book] {
-        if let saved = decode(UserDefaults.standard.data(forKey: "library.catalog")) { return saved }
-        guard let file = Bundle.main.url(forResource: "library", withExtension: "json") else { return [] }
-        return decode(try? Data(contentsOf: file)) ?? []
-    }
+private enum LibraryNetwork {
+    static let session: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.httpCookieStorage = nil
+        configuration.urlCache = nil
+        configuration.urlCredentialStorage = nil
+        return URLSession(configuration: configuration)
+    }()
 }
 
 struct LibraryView: View {
@@ -40,26 +23,67 @@ struct LibraryView: View {
                 if let current = books.first(where: { $0.id == last }) {
                     card(current, tag: "Continuar leyendo", color: .yellow)
                 }
-                if !books.isEmpty {
+                let picks = MiniSelection.options(in: books)
+                if !picks.isEmpty {
                     let day = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
-                    let pick = books[(day - 1) % books.count]
-                    if pick.id != last {
-                        card(pick, tag: "Lectura del día", color: .mint)
+                    let pick = picks[(day - 1) % picks.count]
+                    NavigationLink {
+                        MiniReadingView(pick: pick)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 7) {
+                            Label("Lectura del día · 1 min", systemImage: "sparkles")
+                                .font(.custom("VT323", size: 23)).foregroundStyle(.mint)
+                            Text(pick.reading.title).font(.title2.bold())
+                            Text(pick.reading.mission).font(.subheadline)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading).padding()
+                        .background(Color.mint.opacity(0.1))
+                        .overlay(Rectangle().stroke(Color.mint.opacity(0.6), lineWidth: 2))
+                    }.buttonStyle(.plain)
+                    NavigationLink {
+                        MiniReadingList()
+                    } label: {
+                        Label("Todas las lecturas de Mini", systemImage: "list.bullet")
+                    }.foregroundStyle(.mint)
+                }
+                Text("Libros de Leo Babauta").font(.custom("VT323", size: 32))
+                Text("Libros completos en inglés. Los relatos de Mini y los fragmentos traducidos al español funcionan sin conexión.")
+                    .font(.footnote).foregroundStyle(.white.opacity(0.8))
+                ForEach(books.filter { $0.edition != nil }) { book in
+                    if let edition = book.edition {
+                        NavigationLink {
+                            BookDetails(book: book, edition: edition)
+                        } label: {
+                            HStack(spacing: 14) {
+                                LibraryCover(book: book)
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(book.topic).font(.custom("VT323", size: 21)).foregroundStyle(book.ink)
+                                    Text(book.title).font(.headline)
+                                    Text(edition.summary).font(.footnote).foregroundStyle(.white.opacity(0.85))
+                                    Text("\(edition.pages) páginas · \(edition.chapters.count) capítulos")
+                                        .font(.caption).foregroundStyle(book.ink)
+                                }
+                                Spacer(minLength: 0)
+                            }
+                            .multilineTextAlignment(.leading).padding(12)
+                            .background(book.ink.opacity(0.08))
+                            .overlay(Rectangle().stroke(book.ink.opacity(0.45), lineWidth: 1))
+                        }.buttonStyle(.plain)
                     }
                 }
-                Text("Colección").font(.custom("VT323", size: 32))
-                Text("Abre cada guía con internet la primera vez. Bloom guarda una copia temporal en tu iPhone.")
+                Text("Recursos complementarios").font(.custom("VT323", size: 30))
+                Text("Guías oficiales en español. Se guardan temporalmente al abrirlas. Estas lecturas no sustituyen la atención profesional.")
                     .font(.footnote).foregroundStyle(.white.opacity(0.8))
                 if offline {
                     Label("Catálogo local · Desliza hacia abajo para actualizar.", systemImage: "wifi.slash")
                         .font(.footnote)
                 }
-                ForEach(books) { book in
-                    card(book, tag: book.topic, color: Color(red: 0.84, green: 0.73, blue: 1))
+                ForEach(books.filter { $0.edition == nil }) { book in
+                    card(book, tag: book.topic, color: LibraryInk.lilac)
                 }
             }.padding()
         }
-        .background(Color(red: 0.09, green: 0.07, blue: 0.15).ignoresSafeArea())
+        .background(LibraryInk.night.ignoresSafeArea())
         .foregroundStyle(.white)
         .navigationTitle("Biblioteca")
         .navigationBarTitleDisplayMode(.inline)
@@ -90,12 +114,12 @@ struct LibraryView: View {
 
     private func refresh() async {
         do {
-            let (data, response) = try await URLSession.shared.data(for: URLRequest(url: Book.catalog, timeoutInterval: 12))
+            let (data, response) = try await LibraryNetwork.session.data(for: URLRequest(url: Book.catalog, timeoutInterval: 12))
             guard (response as? HTTPURLResponse)?.statusCode == 200,
                   let updated = Book.decode(data) else { throw URLError(.badServerResponse) }
             try Task.checkCancellation()
             UserDefaults.standard.set(data, forKey: "library.catalog")
-            books = updated
+            books = Book.merge(updated, into: Book.bundled)
             offline = false
         } catch {
             if !Task.isCancelled { offline = true }
@@ -103,8 +127,10 @@ struct LibraryView: View {
     }
 }
 
-private struct BookReader: View {
+struct BookReader: View {
     let book: Book
+    var jump: Int? = nil
+    @State private var temporaryOnly = false
     @State private var document: PDFDocument?
     @State private var page = 1
     @State private var failed = false
@@ -114,6 +140,13 @@ private struct BookReader: View {
     var body: some View {
         VStack(spacing: 8) {
             if let document {
+                if jump != nil {
+                    Label("Consulta · Se conserva tu marcador", systemImage: "bookmark")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                if temporaryOnly {
+                    Text("No se pudo guardar una copia sin conexión.").font(.caption)
+                }
                 PageView(document: document, number: page)
                 if document.pageCount > 1 {
                     Slider(value: Binding(get: { Double(page) }, set: { move(Int($0.rounded())) }),
@@ -130,14 +163,14 @@ private struct BookReader: View {
                 .buttonStyle(.bordered).padding(.horizontal).padding(.bottom, 8)
             } else if failed {
                 ContentUnavailableView {
-                    Label("No se pudo abrir la guía", systemImage: "book.closed")
+                    Label("No se pudo abrir el PDF", systemImage: "book.closed")
                 } description: {
-                    Text("Revisa tu conexión. Si continúa el problema, la fuente podría estar fuera de servicio.")
+                    Text("Revisa tu conexión. Si la fuente cambió de edición, Bloom necesita verificarla antes de abrirla.")
                 } actions: {
                     Button("Reintentar") { failed = false; attempt += 1 }
                 }
             } else {
-                ProgressView("Abriendo guía…").frame(maxWidth: .infinity, maxHeight: .infinity)
+                ProgressView("Abriendo PDF…").frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .navigationTitle(book.title)
@@ -148,38 +181,49 @@ private struct BookReader: View {
     private func move(_ number: Int) {
         guard let document else { return }
         page = min(max(number, 1), document.pageCount)
-        UserDefaults.standard.set(page, forKey: book.bookmark)
+        if jump == nil { UserDefaults.standard.set(page, forKey: book.bookmark) }
+    }
+
+    private func validated(_ file: URL) -> PDFDocument? {
+        // Some official repositories return an HTML landing page with HTTP 200.
+        guard let handle = try? FileHandle(forReadingFrom: file) else { return nil }
+        defer { try? handle.close() }
+        guard (try? handle.read(upToCount: 5)) == Data("%PDF-".utf8) else { return nil }
+        if let edition = book.edition {
+            guard let size = try? file.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+                  size > 0, size <= 5_000_000,
+                  let data = try? Data(contentsOf: file, options: .mappedIfSafe),
+                  SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == edition.sha256
+            else { return nil }
+        }
+        guard let pdf = PDFDocument(url: file), !pdf.isLocked, pdf.pageCount > 0,
+              book.edition.map({ $0.pages == pdf.pageCount }) ?? true else { return nil }
+        return pdf
     }
 
     private func load() async {
-        let cache = URL.cachesDirectory.appendingPathComponent("bloom-" + book.id + ".pdf")
         let defaults = UserDefaults.standard
-        let source = "library.source." + book.id
-        let sameSource = defaults.string(forKey: source) == book.url.absoluteString
+        let sameSource = defaults.string(forKey: book.sourceKey) == book.url.absoluteString
         do {
-            let pdf: PDFDocument
-            if sameSource, let cached = PDFDocument(url: cache), !cached.isLocked, cached.pageCount > 0 {
-                pdf = cached
-            } else {
-                let (file, response) = try await URLSession.shared.download(from: book.url)
-                try Task.checkCancellation()
-                guard (response as? HTTPURLResponse)?.statusCode == 200, response.url?.scheme == "https",
-                      let downloaded = PDFDocument(url: file), !downloaded.isLocked,
-                      downloaded.pageCount > 0 else { throw URLError(.cannotDecodeContentData) }
-                try? FileManager.default.removeItem(at: cache)
-                do {
-                    try FileManager.default.copyItem(at: file, to: cache)
-                    pdf = PDFDocument(url: cache) ?? downloaded
-                    defaults.set(book.url.absoluteString, forKey: source)
-                } catch {
-                    pdf = downloaded
-                    defaults.removeObject(forKey: source)
-                }
+            let (pdf, savedCopy) = try await LibraryFiles.open(
+                book: book, sameSource: sameSource, validate: validated
+            ) { url in
+                let (file, response) = try await LibraryNetwork.session.download(from: url)
+                guard (response as? HTTPURLResponse)?.statusCode == 200,
+                      response.url?.scheme == "https" else { throw URLError(.badServerResponse) }
+                return file
             }
-            let saved = defaults.integer(forKey: book.bookmark)
+            try Task.checkCancellation()
+            temporaryOnly = !savedCopy
+            let target = book.initialPage(defaults: defaults, jump: jump, count: pdf.pageCount)
+            if savedCopy {
+                defaults.set(book.url.absoluteString, forKey: book.sourceKey)
+            } else if !sameSource {
+                defaults.removeObject(forKey: book.sourceKey)
+            }
             document = pdf
-            move(sameSource && saved > 0 ? saved : book.start)
-            last = book.id
+            move(target)
+            if jump == nil { last = book.id }
         } catch {
             if !Task.isCancelled { failed = true }
         }

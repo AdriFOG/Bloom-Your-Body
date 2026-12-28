@@ -36,6 +36,10 @@ App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
 - `BloomYourBody/Resources/` — `dark.mp3`, `music.mp3` y la fuente VT323
 - `prototipo/` — HTML y audio de referencia
 
-Rama de desarrollo: **v1**
+## Biblioteca
+
+En **Aventura → Biblioteca** se encuentran los libros de Leo Babauta, las lecturas de Mini y las guías oficiales. También se puede entrar desde cada categoría de misiones. Las lecturas breves funcionan desde la primera apertura sin internet. Los libros completos están en inglés y se descargan al abrirlos. Leer es opcional y no cambia los XP.
+
+[Fuentes, permisos, etiquetas de integración y pruebas de la rama feature/biblioteca](BIBLIOTECA.md)
 
 El workflow de GitHub Actions está en `.github/workflows/build.yml`.
