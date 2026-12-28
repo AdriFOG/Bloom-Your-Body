@@ -14,13 +14,15 @@ final class HeroStore: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        let loaded: Hero
         if let data = defaults.data(forKey: heroKey),
            let saved = try? JSONDecoder().decode(Hero.self, from: data) {
-            hero = saved
+            loaded = saved
         } else {
-            hero = .empty
+            loaded = .empty
         }
-        created = defaults.bool(forKey: createdKey) && hero.isCreated
+        hero = loaded
+        created = defaults.bool(forKey: createdKey) && loaded.isCreated
     }
 
     func updateDraft(_ hero: Hero) {
