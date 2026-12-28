@@ -26,6 +26,7 @@
 		A10000000000000000000013 /* HeroCreatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* HeroCreatorView.swift */; };
 		A1000000000000000000000F /* ReadingSpell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000F /* ReadingSpell.swift */; };
 		A10000000000000000000014 /* ReadingSpellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000014 /* ReadingSpellView.swift */; };
+		A10000000000000000000011 /* MiniNotificationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* MiniNotificationStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +49,7 @@
 		A20000000000000000000013 /* HeroCreatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCreatorView.swift; sourceTree = "<group>"; };
 		A2000000000000000000000F /* ReadingSpell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSpell.swift; sourceTree = "<group>"; };
 		A20000000000000000000014 /* ReadingSpellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSpellView.swift; sourceTree = "<group>"; };
+		A20000000000000000000011 /* MiniNotificationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniNotificationStore.swift; sourceTree = "<group>"; };
 		A30000000000000000000001 /* BloomYourBody.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BloomYourBody.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -98,6 +100,7 @@
 			children = (
 				A20000000000000000000003 /* MissionStore.swift */,
 				A20000000000000000000010 /* HeroStore.swift */,
+				A20000000000000000000011 /* MiniNotificationStore.swift */,
 			);
 			path = Store;
 			sourceTree = "<group>";
@@ -217,6 +220,7 @@
 				A10000000000000000000013 /* HeroCreatorView.swift in Sources */,
 				A1000000000000000000000F /* ReadingSpell.swift in Sources */,
 				A10000000000000000000014 /* ReadingSpellView.swift in Sources */,
+				A10000000000000000000011 /* MiniNotificationStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -234,6 +238,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_NSUserNotificationsUsageDescription = "Mini puede enviarte avisos amables para cuidar tus hábitos. Puedes apagarlos cuando quieras.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -261,6 +266,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_NSUserNotificationsUsageDescription = "Mini puede enviarte avisos amables para cuidar tus hábitos. Puedes apagarlos cuando quieras.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;

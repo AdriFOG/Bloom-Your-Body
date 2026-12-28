@@ -7,6 +7,7 @@ struct BloomYourBodyApp: App {
     @StateObject private var store = MissionStore()
     @StateObject private var intro = IntroAcceptanceStore()
     @StateObject private var heroStore = HeroStore()
+    @StateObject private var notifications = MiniNotificationStore()
 
     init() {
         if let url = Bundle.main.url(forResource: "VT323-Regular", withExtension: "ttf") {
@@ -28,6 +29,7 @@ struct BloomYourBodyApp: App {
                     ContentView()
                         .environmentObject(store)
                         .environmentObject(heroStore)
+                        .environmentObject(notifications)
                         .onChange(of: scenePhase) { _, phase in
                             if phase == .active { store.checkAndResetIfNewDay() }
                         }

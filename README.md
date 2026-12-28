@@ -4,14 +4,18 @@ App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
 
 ## Características (v1)
 
-- Lista de misiones en 3 categorías: **Salud**, **Higiene** y **Tareas**
+- Intro cinematográfica la primera vez que se acepta entrar al mundo de Oz
+- Creador de héroe en pixel art, con broche de flor que crece según el nivel
+- Misiones fáciles en 3 categorías: **Salud**, **Higiene** y **Tareas**
 - Marcar / desmarcar misiones (+10 XP o -10 XP)
-- Subir de nivel cada 100 XP
+- Subir de nivel cada 100 XP; faltar un día no baja de nivel
+- Hechizo de lectura contra el Comandante de la Pereza, con velocidad ajustable
+- Avisos locales de Mini, que se pueden apagar
 - Persistencia local (UserDefaults)
 - Las misiones se reinician automáticamente cada día
 - Sin cuentas ni servidor
 - Textos en español
-- Intro cinematográfica la primera vez que se acepta entrar al mundo de Oz
+- Nunca se pide peso ni calorías
 
 ## Cómo abrir el proyecto
 
@@ -26,8 +30,11 @@ App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
 - `BloomYourBody/Store/MissionStore.swift` — Lógica, XP, niveles y persistencia
 - `BloomYourBody/Views/ContentView.swift` — Interfaz principal
 - `BloomYourBody/Intro/` — Intro SwiftUI (escenas, audio, háptica, Saltar y Silenciar)
+- `BloomYourBody/Views/HeroCreatorView.swift` — Creador de héroe
+- `BloomYourBody/Views/ReadingSpellView.swift` — Hechizo de lectura
+- `BloomYourBody/Store/MiniNotificationStore.swift` — Avisos locales de Mini
 - `BloomYourBody/Resources/` — `dark.mp3`, `music.mp3` y la fuente VT323
-- `prototipo/` — HTML y audio de referencia de la intro
+- `prototipo/` — HTML y audio de referencia
 
 Rama de desarrollo: **v1**
 

@@ -21,6 +21,7 @@ extension Mission.Category {
 struct ContentView: View {
     @EnvironmentObject var store: MissionStore
     @EnvironmentObject var heroStore: HeroStore
+    @EnvironmentObject var notifications: MiniNotificationStore
 
     var body: some View {
         NavigationStack {
@@ -55,6 +56,10 @@ struct ContentView: View {
                     NavigationLink("Hechizo de lectura") {
                         ReadingSpellView()
                     }
+                    Toggle("Avisos de Mini", isOn: Binding(
+                        get: { notifications.enabled },
+                        set: { notifications.setEnabled($0) }
+                    ))
                 }
 
                 ForEach(Mission.Category.allCases, id: \.self) { category in
@@ -73,6 +78,7 @@ struct ContentView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            .onAppear { notifications.refresh() }
         }
     }
 }
@@ -110,4 +116,5 @@ struct MissionRow: View {
     ContentView()
         .environmentObject(MissionStore())
         .environmentObject(HeroStore())
+        .environmentObject(MiniNotificationStore())
 }
