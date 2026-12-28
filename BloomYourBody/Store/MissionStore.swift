@@ -3,13 +3,20 @@ import Combine
 
 @MainActor
 class MissionStore: ObservableObject {
-    @Published var missions: [Mission] = []
-    @Published var totalXP: Int = 0
+    @Published private(set) var missions: [Mission] = []
+    @Published private(set) var totalXP: Int = 0
     
-    private let missionsKey = "bloom_missions"
-    private let xpKey = "bloom_total_xp"
-    private let lastResetKey = "bloom_last_reset"
-    
+    private struct Progress: Codable {
+        let missions: [Mission]
+        let totalXP: Int
+        let day: Date
+    }
+
+    private let defaults: UserDefaults
+    private let now: () -> Date
+    private let progressKey = "bloom_progress_v1"
+    private var day: Date
+
     var level: Int {
         (totalXP / 100) + 1
     }
@@ -18,47 +25,51 @@ class MissionStore: ObservableObject {
         totalXP % 100
     }
     
-    init() {
-        load()
+    init(defaults: UserDefaults = .standard, now: @escaping () -> Date = Date.init) {
+        self.defaults = defaults
+        self.now = now
+        day = now()
+
+        let decoder = JSONDecoder()
+        if let data = defaults.data(forKey: progressKey),
+           let progress = try? decoder.decode(Progress.self, from: data) {
+            missions = progress.missions
+            totalXP = progress.totalXP
+            day = progress.day
+        } else {
+            // Conserva el progreso de las instalaciones anteriores.
+            totalXP = defaults.integer(forKey: "bloom_total_xp")
+            if let data = defaults.data(forKey: "bloom_missions"),
+               let saved = try? decoder.decode([Mission].self, from: data) {
+                missions = saved
+                day = defaults.object(forKey: "bloom_last_reset") as? Date ?? day
+            } else {
+                missions = defaultMissions()
+            }
+            save()
+        }
         checkAndResetIfNewDay()
     }
-    
+
     func toggleMission(_ mission: Mission) {
-        guard let index = missions.firstIndex(where: { $0.id == mission.id }) else { return }
-        
-        let wasCompleted = missions[index].isCompleted
+        checkAndResetIfNewDay()
+        // Ignora eventos repetidos de una fila que ya cambió o pertenece a ayer.
+        guard let index = missions.firstIndex(of: mission) else { return }
         missions[index].isCompleted.toggle()
-        
-        if missions[index].isCompleted && !wasCompleted {
-            totalXP += 10
-        } else if !missions[index].isCompleted && wasCompleted {
-            totalXP = max(0, totalXP - 10)
-        }
-        
+        totalXP = max(0, totalXP + (missions[index].isCompleted ? 10 : -10))
         save()
     }
-    
-    private func checkAndResetIfNewDay() {
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: Date())
-        
-        if let lastResetData = UserDefaults.standard.object(forKey: lastResetKey) as? Date {
-            let lastReset = calendar.startOfDay(for: lastResetData)
-            if lastReset < today {
-                resetMissions()
-            }
-        } else {
-            // Primera vez
-            resetMissions()
+
+    func checkAndResetIfNewDay() {
+        let current = now()
+        guard Calendar.current.compare(day, to: current, toGranularity: .day) == .orderedAscending else {
+            return
         }
-    }
-    
-    private func resetMissions() {
+        day = current
         missions = defaultMissions()
-        UserDefaults.standard.set(Date(), forKey: lastResetKey)
         save()
     }
-    
+
     private func defaultMissions() -> [Mission] {
         [
             Mission(title: "Beber 2 litros de agua", category: .salud),
@@ -74,20 +85,9 @@ class MissionStore: ObservableObject {
     }
     
     private func save() {
-        if let encoded = try? JSONEncoder().encode(missions) {
-            UserDefaults.standard.set(encoded, forKey: missionsKey)
+        let progress = Progress(missions: missions, totalXP: totalXP, day: day)
+        if let data = try? JSONEncoder().encode(progress) {
+            defaults.set(data, forKey: progressKey)
         }
-        UserDefaults.standard.set(totalXP, forKey: xpKey)
-    }
-    
-    private func load() {
-        if let data = UserDefaults.standard.data(forKey: missionsKey),
-           let decoded = try? JSONDecoder().decode([Mission].self, from: data) {
-            missions = decoded
-        } else {
-            missions = defaultMissions()
-        }
-        
-        totalXP = UserDefaults.standard.integer(forKey: xpKey)
     }
 }

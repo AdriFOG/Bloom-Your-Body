@@ -24,3 +24,11 @@ jobs:
           -destination 'generic/platform=iOS Simulator' \
           -quiet \
           build
+
+    - name: Check daily missions and persisted XP
+      run: |
+        swiftc BloomYourBody/Models/Mission.swift BloomYourBody/Store/MissionStore.swift \
+          Tests/MissionStoreChecks.swift -o "$RUNNER_TEMP/check-missions"
+        suite="com.adri.BloomYourBody.tests.$(uuidgen)"
+        "$RUNNER_TEMP/check-missions" "$suite" write
+        "$RUNNER_TEMP/check-missions" "$suite" read
