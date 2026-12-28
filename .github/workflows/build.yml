@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     
     steps:
     - uses: actions/checkout@v4
@@ -41,7 +41,7 @@ jobs:
         mkdir Payload
         ditto "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/BloomYourBody.app" Payload/BloomYourBody.app
         test -x Payload/BloomYourBody.app/BloomYourBody
-        xcrun lipo -verify_arch arm64 Payload/BloomYourBody.app/BloomYourBody
+        xcrun lipo Payload/BloomYourBody.app/BloomYourBody -verify_arch arm64
         zip -qry BloomYourBody-1.0-unsigned.ipa Payload
         shasum -a 256 BloomYourBody-1.0-unsigned.ipa
 
