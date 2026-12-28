@@ -42,3 +42,7 @@ App iOS en SwiftUI para completar hábitos, ganar XP y subir de nivel.
 Rama de desarrollo: **feature/habitos** (desde **v1**)
 
 El workflow de GitHub Actions está en `.github/workflows/build.yml`.
+
+## Prueba de apariencia
+
+En la rama de hábitos, abre el catálogo y «Hablar con Mini otra vez». Comprueba la legibilidad de títulos, opciones, ayudas, selección y resultados de las seis preguntas tanto en modo claro como oscuro. El artefacto de Actions `BloomYourBody-iOS` contiene la IPA sin firmar para la prueba independiente.
