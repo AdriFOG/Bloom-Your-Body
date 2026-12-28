@@ -25,25 +25,20 @@ struct ContentView: View {
         NavigationStack {
             List {
                 Section {
-                    HStack {
-                        VStack(alignment: .leading) {
-                            Text("Nivel \(store.level)")
-                                .font(.title2.bold())
-                            Text("\(store.xpInCurrentLevel) / 100 XP")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 16) {
+                            BloomAvatar(level: store.level)
+                            levelDetails.frame(minWidth: 125)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        Spacer()
-                        Text("\(store.totalXP) XP total")
-                            .font(.headline)
-                            .foregroundStyle(.purple)
+                        VStack(spacing: 12) {
+                            BloomAvatar(level: store.level)
+                            levelDetails
+                        }
                     }
-                    .padding(.vertical, 4)
-                    
-                    ProgressView(value: Double(store.xpInCurrentLevel), total: 100)
-                        .tint(.purple)
+                    .padding(.vertical, 6)
                 }
-                
+
                 ForEach(Mission.Category.allCases, id: \.self) { category in
                     Section(category.rawValue) {
                         ForEach(store.missions.filter { $0.category == category }) { mission in
@@ -60,6 +55,25 @@ struct ContentView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+        }
+    }
+
+    private var levelDetails: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Nivel \(store.level)")
+                .font(.title2.bold())
+                .contentTransition(.numericText())
+            Text(BloomStage(level: store.level).rawValue)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.purple)
+            ProgressView(value: Double(store.xpInCurrentLevel), total: 100)
+                .tint(.purple)
+                .accessibilityLabel("Progreso al nivel \(store.level + 1)")
+            Text("\(store.xpInCurrentLevel) / 100 XP")
+                .font(.subheadline.monospacedDigit())
+            Text("\(store.totalXP) XP en total")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
     }
 }
