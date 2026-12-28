@@ -59,7 +59,19 @@ jobs:
           -derivedDataPath "$RUNNER_TEMP/device" CODE_SIGNING_ALLOWED=NO -quiet build
         mkdir Payload
         ditto "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/BloomYourBody.app" Payload/BloomYourBody.app
-        plutil -lint Payload/BloomYourBody.app/library.json
+        python3 - <<'PY'
+        import json, re
+        from urllib.parse import urlparse
+        with open("Payload/BloomYourBody.app/library.json") as catalog:
+            books = json.load(catalog)
+        assert books and len({b["id"] for b in books}) == len(books)
+        for book in books:
+            assert re.fullmatch(r"[A-Za-z0-9_-]{1,64}", book["id"])
+            assert all(book[key].strip() for key in ("title", "topic", "author"))
+            assert type(book["start"]) is int and book["start"] > 0
+            url = urlparse(book["url"])
+            assert url.scheme == "https" and url.hostname
+        PY
         test -x Payload/BloomYourBody.app/BloomYourBody
         xcrun lipo Payload/BloomYourBody.app/BloomYourBody -verify_arch arm64
         zip -qry BloomYourBody-1.0-unsigned.ipa Payload

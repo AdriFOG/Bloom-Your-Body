@@ -169,11 +169,12 @@ private struct BookReader: View {
                 try? FileManager.default.removeItem(at: cache)
                 do {
                     try FileManager.default.copyItem(at: file, to: cache)
+                    pdf = PDFDocument(url: cache) ?? downloaded
                     defaults.set(book.url.absoluteString, forKey: source)
                 } catch {
+                    pdf = downloaded
                     defaults.removeObject(forKey: source)
                 }
-                pdf = PDFDocument(url: cache) ?? downloaded
             }
             let saved = defaults.integer(forKey: book.bookmark)
             document = pdf
