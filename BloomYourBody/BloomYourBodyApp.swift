@@ -25,6 +25,9 @@ struct BloomYourBodyApp: App {
                 } else if !heroStore.isCreated {
                     HeroCreatorView()
                         .environmentObject(heroStore)
+                } else if !store.onboardingCompleted {
+                    HabitOnboardingView()
+                        .environmentObject(store)
                 } else {
                     ContentView()
                         .environmentObject(store)

@@ -47,14 +47,28 @@ struct ContentView: View {
                     }
                     .padding(.vertical, 6)
 
-                    Text("Mini: Cada hábito hace crecer tu broche de flor.")
+                    Text(store.welcomeBackMessage ?? "Mini: Cada hábito hace crecer tu broche de flor. El jardín florece con cada hábito conquistado.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                }
+
+                Section("Jardín de Oz") {
+                    OzGardenView(flowers: store.masteredFlowers, compact: true)
+                    NavigationLink("Ver el jardín") {
+                        ScrollView {
+                            OzGardenView(flowers: store.masteredFlowers)
+                                .padding()
+                        }
+                        .navigationTitle("Jardín de Oz")
+                    }
                 }
 
                 Section("Aventura") {
                     NavigationLink("Hechizo de lectura") {
                         ReadingSpellView()
+                    }
+                    NavigationLink("Catálogo de 20 hábitos") {
+                        HabitCatalogView()
                     }
                     Toggle("Avisos de Mini", isOn: Binding(
                         get: { notifications.enabled },
@@ -62,11 +76,47 @@ struct ContentView: View {
                     ))
                 }
 
-                ForEach(Mission.Category.allCases, id: \.self) { category in
-                    Section(category.rawValue) {
-                        ForEach(store.missions.filter { $0.category == category }) { mission in
-                            MissionRow(mission: mission)
+                ForEach(HabitMoment.allCases, id: \.self) { moment in
+                    let items = store.visibleHabits(moment: moment)
+                    if !items.isEmpty {
+                        Section(moment.title) {
+                            ForEach(items) { chain in
+                                HabitMissionRow(chain: chain)
+                            }
                         }
+                    }
+                }
+
+                let weekly = store.weeklyHabits()
+                if !weekly.isEmpty {
+                    Section("Esta semana") {
+                        ForEach(weekly) { chain in
+                            HabitMissionRow(chain: chain)
+                        }
+                    }
+                }
+
+                let monthly = store.monthlyHabits()
+                if !monthly.isEmpty {
+                    Section("Este mes") {
+                        ForEach(monthly) { chain in
+                            HabitMissionRow(chain: chain)
+                        }
+                    }
+                }
+
+                let events = store.eventHabits()
+                if !events.isEmpty {
+                    Section("Cuando ocurra") {
+                        ForEach(events) { chain in
+                            HabitMissionRow(chain: chain)
+                        }
+                    }
+                }
+
+                Section("Tareas") {
+                    ForEach(store.missions) { mission in
+                        MissionRow(mission: mission)
                     }
                 }
             }
@@ -78,7 +128,87 @@ struct ContentView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .onAppear { notifications.refresh() }
+            .onAppear {
+                notifications.refresh()
+                store.checkAndResetIfNewDay()
+            }
+        }
+    }
+}
+
+struct HabitMissionRow: View {
+    let chain: HabitChain
+    @EnvironmentObject var store: MissionStore
+
+    var body: some View {
+        let step = store.currentStep(for: chain)
+        let done = store.isHabitCompletedNow(chain.id)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top) {
+                Button {
+                    if done {
+                        store.uncompleteHabit(chain.id)
+                    } else {
+                        store.completeHabit(chain.id, minimum: false)
+                    }
+                } label: {
+                    Image(systemName: done ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(done ? Color.green : Color.secondary)
+                        .font(.title3)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(done ? "Desmarcar \(chain.title)" : "Marcar \(chain.title)")
+
+                VStack(alignment: .leading, spacing: 3) {
+                    NavigationLink {
+                        HabitDetailView(chainID: chain.id)
+                    } label: {
+                        Text(chain.title)
+                            .font(.headline)
+                            .strikethrough(done)
+                    }
+                    Text(step.title)
+                        .font(.subheadline)
+                        .foregroundStyle(done ? .secondary : .primary)
+                    Text("Después de… \(store.cue(for: chain))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text("\(step.cadence.title) · \(store.cadenceStatus(for: chain)) · \(store.durationLabel(for: step))")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer()
+
+                Text("+10 XP")
+                    .font(.caption)
+                    .foregroundStyle(pillarColor(chain.pillar))
+            }
+
+            if !done {
+                Button("Versión mínima") {
+                    store.completeHabit(chain.id, minimum: true)
+                }
+                .font(.caption)
+                .buttonStyle(.bordered)
+            }
+
+            if store.invitation(for: chain.id) != nil {
+                Text("Mini te invita a evolucionar este hábito cuando quieras.")
+                    .font(.caption)
+                    .foregroundStyle(.purple)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    private func pillarColor(_ pillar: HabitPillar) -> Color {
+        switch pillar {
+        case .salud: return .green
+        case .higiene: return .blue
+        case .autoestima: return .pink
+        case .economia: return .orange
+        case .psicologia: return .purple
         }
     }
 }
