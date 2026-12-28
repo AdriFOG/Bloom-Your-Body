@@ -42,11 +42,11 @@ jobs:
         ditto "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/BloomYourBody.app" Payload/BloomYourBody.app
         test -x Payload/BloomYourBody.app/BloomYourBody
         xcrun lipo Payload/BloomYourBody.app/BloomYourBody -verify_arch arm64
-        zip -qry BloomYourBody-1.0-unsigned.ipa Payload
-        shasum -a 256 BloomYourBody-1.0-unsigned.ipa
+        zip -qry BloomYourBody-Avatar-1.0-unsigned.ipa Payload
+        shasum -a 256 BloomYourBody-Avatar-1.0-unsigned.ipa
 
     - uses: actions/upload-artifact@v4
       with:
-        name: BloomYourBody-iOS
-        path: BloomYourBody-1.0-unsigned.ipa
+        name: BloomYourBody-Avatar-iOS
+        path: BloomYourBody-Avatar-1.0-unsigned.ipa
         if-no-files-found: error
