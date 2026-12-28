@@ -2,7 +2,8 @@ name: Build iOS App
 
 on:
   push:
-    branches: [ base, main, intro, v1 ]
+    branches: [ base, main, intro, v1, feature/biblioteca ]
+    paths-ignore: [ BloomYourBody/Resources/library.json ]
   pull_request:
     branches: [ base, main ]
 
@@ -58,6 +59,7 @@ jobs:
           -derivedDataPath "$RUNNER_TEMP/device" CODE_SIGNING_ALLOWED=NO -quiet build
         mkdir Payload
         ditto "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/BloomYourBody.app" Payload/BloomYourBody.app
+        plutil -lint Payload/BloomYourBody.app/library.json
         test -x Payload/BloomYourBody.app/BloomYourBody
         xcrun lipo Payload/BloomYourBody.app/BloomYourBody -verify_arch arm64
         zip -qry BloomYourBody-1.0-unsigned.ipa Payload

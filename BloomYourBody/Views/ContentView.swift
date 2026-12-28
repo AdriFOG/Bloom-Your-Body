@@ -53,6 +53,11 @@ struct ContentView: View {
                 }
 
                 Section("Aventura") {
+                    NavigationLink {
+                        LibraryView()
+                    } label: {
+                        Label("Biblioteca", systemImage: "books.vertical.fill")
+                    }
                     NavigationLink("Hechizo de lectura") {
                         ReadingSpellView()
                     }

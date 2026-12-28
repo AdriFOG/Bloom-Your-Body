@@ -1,0 +1,42 @@
+[
+  {
+    "id": "habitos",
+    "topic": "Salud",
+    "title": "Cuidado de la salud familiar",
+    "author": "IMSS",
+    "start": 129,
+    "url": "https://www.imss.gob.mx/sites/all/statics/salud/guias_salud/Guia-Cuidado-Salud-Familiar-2024.pdf"
+  },
+  {
+    "id": "higiene",
+    "topic": "Higiene",
+    "title": "Cinco claves para preparar alimentos seguros",
+    "author": "OMS",
+    "start": 1,
+    "url": "https://www.who.int/docs/default-source/food-safety/five-keys-to-safer-food-poster/5kys-spanish.pdf"
+  },
+  {
+    "id": "estima",
+    "topic": "Autoestima",
+    "title": "Mejore su autoestima",
+    "author": "Servicio Andaluz de Salud",
+    "start": 3,
+    "url": "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/sites/default/files/sincfiles/wsas-media-pdf_publicacion/2020/18_guia_autoestima.pdf"
+  },
+  {
+    "id": "dinero",
+    "topic": "Economía",
+    "title": "Cómo hacer un presupuesto",
+    "author": "CONDUSEF",
+    "start": 2,
+    "url": "https://www.condusef.gob.mx/documentos/288615_Conduguia-como_hacer_un_presupuesto.pdf"
+  },
+  {
+    "id": "estres",
+    "topic": "Psicología",
+    "title": "En tiempos de estrés, haz lo que importa",
+    "author": "OPS / OMS",
+    "start": 10,
+    "url": "https://iris.paho.org/bitstream/handle/10665.2/55829/9789275323939_spa.pdf?isAllowed=y&sequence=1"
+  }
+]

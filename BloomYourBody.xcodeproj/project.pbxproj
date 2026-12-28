@@ -18,6 +18,7 @@
 		A10000000000000000000009 /* IntroController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* IntroController.swift */; };
 		A1000000000000000000000A /* IntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* IntroView.swift */; };
 		A1000000000000000000000B /* music.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* music.mp3 */; };
+		A100000000000000000000F2 /* library.json in Resources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000F2 /* library.json */; };
 		A1000000000000000000000C /* dark.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* dark.mp3 */; };
 		A1000000000000000000000D /* VT323-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* VT323-Regular.ttf */; };
 		A1000000000000000000000E /* Hero.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* Hero.swift */; };
@@ -26,6 +27,7 @@
 		A10000000000000000000013 /* HeroCreatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* HeroCreatorView.swift */; };
 		A1000000000000000000000F /* ReadingSpell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000F /* ReadingSpell.swift */; };
 		A10000000000000000000014 /* ReadingSpellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000014 /* ReadingSpellView.swift */; };
+		A100000000000000000000F1 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000F1 /* LibraryView.swift */; };
 		A10000000000000000000011 /* MiniNotificationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* MiniNotificationStore.swift */; };
 /* End PBXBuildFile section */
 
@@ -41,6 +43,7 @@
 		A20000000000000000000009 /* IntroController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroController.swift; sourceTree = "<group>"; };
 		A2000000000000000000000A /* IntroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroView.swift; sourceTree = "<group>"; };
 		A2000000000000000000000B /* music.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = music.mp3; sourceTree = "<group>"; };
+		A200000000000000000000F2 /* library.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = library.json; sourceTree = "<group>"; };
 		A2000000000000000000000C /* dark.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = dark.mp3; sourceTree = "<group>"; };
 		A2000000000000000000000D /* VT323-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "VT323-Regular.ttf"; sourceTree = "<group>"; };
 		A2000000000000000000000E /* Hero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hero.swift; sourceTree = "<group>"; };
@@ -49,6 +52,7 @@
 		A20000000000000000000013 /* HeroCreatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCreatorView.swift; sourceTree = "<group>"; };
 		A2000000000000000000000F /* ReadingSpell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSpell.swift; sourceTree = "<group>"; };
 		A20000000000000000000014 /* ReadingSpellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSpellView.swift; sourceTree = "<group>"; };
+		A200000000000000000000F1 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		A20000000000000000000011 /* MiniNotificationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniNotificationStore.swift; sourceTree = "<group>"; };
 		A30000000000000000000001 /* BloomYourBody.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BloomYourBody.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -112,6 +116,7 @@
 				A20000000000000000000012 /* HeroSpriteView.swift */,
 				A20000000000000000000013 /* HeroCreatorView.swift */,
 				A20000000000000000000014 /* ReadingSpellView.swift */,
+				A200000000000000000000F1 /* LibraryView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -133,6 +138,7 @@
 			isa = PBXGroup;
 			children = (
 				A2000000000000000000000B /* music.mp3 */,
+				A200000000000000000000F2 /* library.json */,
 				A2000000000000000000000C /* dark.mp3 */,
 				A2000000000000000000000D /* VT323-Regular.ttf */,
 			);
@@ -192,6 +198,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1000000000000000000000B /* music.mp3 in Resources */,
+				A100000000000000000000F2 /* library.json in Resources */,
 				A1000000000000000000000C /* dark.mp3 in Resources */,
 				A1000000000000000000000D /* VT323-Regular.ttf in Resources */,
 			);
@@ -220,6 +227,7 @@
 				A10000000000000000000013 /* HeroCreatorView.swift in Sources */,
 				A1000000000000000000000F /* ReadingSpell.swift in Sources */,
 				A10000000000000000000014 /* ReadingSpellView.swift in Sources */,
+				A100000000000000000000F1 /* LibraryView.swift in Sources */,
 				A10000000000000000000011 /* MiniNotificationStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
