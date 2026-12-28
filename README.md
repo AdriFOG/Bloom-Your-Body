@@ -1,19 +1,21 @@
 # Bloom Your Body
 
-App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
+App iOS en SwiftUI para completar hábitos, ganar XP y subir de nivel.
 
-## Características (v1)
+## Características
 
 - Intro cinematográfica la primera vez que se acepta entrar al mundo de Oz
 - Creador de héroe en pixel art, con broche de flor que crece según el nivel
-- Misiones fáciles en 3 categorías: **Salud**, **Higiene** y **Tareas**
-- Marcar / desmarcar misiones (+10 XP o -10 XP)
-- Subir de nivel cada 100 XP; faltar un día no baja de nivel
+- 20 cadenas de hábitos en cinco áreas: **Salud**, **Higiene**, **Autoestima**, **Economía** y **Psicología**
+- Cada cadena tiene tres etapas: Fácil de empezar → Moderado → Avanzado
+- Mini hace una charla de 6 preguntas y asigna 6 hábitos iniciales; se puede saltar o repetir desde el catálogo
+- El catálogo permite activar, pausar o cambiar cadenas sin castigo, hasta 8 hábitos activos
+- Cadencias diaria, semanal, mensual y cuando ocurra
+- 10 XP por misión y 100 XP por nivel; faltar un día no baja de nivel
+- Jardín de Oz con una flor distinta por cada hábito conquistado
 - Hechizo de lectura contra el Comandante de la Pereza, con velocidad ajustable
 - Avisos locales de Mini, que se pueden apagar
-- Persistencia local (UserDefaults)
-- Las misiones se reinician automáticamente cada día
-- Sin cuentas ni servidor
+- Persistencia local
 - Textos en español
 - Nunca se pide peso ni calorías
 
@@ -26,8 +28,9 @@ App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
 ## Estructura
 
 - `BloomYourBody/BloomYourBodyApp.swift` — Punto de entrada
-- `BloomYourBody/Models/Mission.swift` — Modelo de misión
-- `BloomYourBody/Store/MissionStore.swift` — Lógica, XP, niveles y persistencia
+- `BloomYourBody/Models/Habit.swift` — Modelo de cadenas, etapas y cadencias
+- `BloomYourBody/Models/HabitCatalog.swift` — Catálogo de 20 hábitos
+- `BloomYourBody/Store/MissionStore.swift` — XP único, hábitos, migración y persistencia
 - `BloomYourBody/Views/ContentView.swift` — Interfaz principal
 - `BloomYourBody/Intro/` — Intro SwiftUI (escenas, audio, háptica, Saltar y Silenciar)
 - `BloomYourBody/Views/HeroCreatorView.swift` — Creador de héroe
@@ -36,6 +39,10 @@ App iOS en SwiftUI para completar misiones diarias, ganar XP y subir de nivel.
 - `BloomYourBody/Resources/` — `dark.mp3`, `music.mp3` y la fuente VT323
 - `prototipo/` — HTML y audio de referencia
 
-Rama de desarrollo: **v1**
+Rama de desarrollo: **feature/habitos** (desde **v1**)
 
 El workflow de GitHub Actions está en `.github/workflows/build.yml`.
+
+## Prueba de apariencia
+
+En la rama de hábitos, abre el catálogo y «Hablar con Mini otra vez». Comprueba la legibilidad de títulos, opciones, ayudas, selección y resultados de las seis preguntas tanto en modo claro como oscuro. El artefacto de Actions `BloomYourBody-iOS` contiene la IPA sin firmar para la prueba independiente.
