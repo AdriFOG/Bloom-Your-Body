@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom Your Body: el hechizo</title>
+<meta name="claude:search" content="Minijuego de lectura en el que se desliza el dedo sobre un texto para lanzar un hechizo contra un comandante. Si se va demasiado rápido, el hechizo falla y el párrafo se repite.">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171226;--fg:#f4f1de;--paper:#f3e3bd;--ink:#3b2a1a;--gold:#ffd24d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font:21px VT323,monospace;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+main{max-width:420px;margin:auto}
+#boss{font-size:52px;transition:transform .2s}
+#hp{height:12px;border:2px solid var(--fg)}
+#hp i{display:block;height:100%;width:100%;background:#e0455a;transition:width .6s}
+#paper{margin:12px 0;padding:18px 14px;background:var(--paper);color:var(--ink);border:4px double var(--ink);font:21px/2.1 Georgia,serif;text-align:left;touch-action:none;min-height:190px}
+#paper span{padding:4px 2px;border-radius:4px}
+#paper span.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+button{font:20px VT323,monospace;background:var(--bg);color:var(--fg);border:2px solid var(--fg);padding:6px 12px;margin:3px}
+button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+#msg{min-height:50px}
+</style>
+</head>
+<body>
+<main>
+<div id="boss">👹</div>
+<div>Comandante de la Pereza</div>
+<div id="hp"><i id="life"></i></div>
+<div id="paper"></div>
+<div id="msg"></div>
+<div id="speed">Velocidad: <button data-v="2">Calma</button><button data-v="3.5" aria-pressed="true">Normal</button><button data-v="5">Ágil</button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),paper=$('paper'),msg=$('msg');
+const P=['Cada gran viaje empieza con un paso pequeño. No necesitas hacerlo todo hoy, solo necesitas empezar.',
+'La fuerza no llega de golpe. Crece en silencio cada vez que cumples la promesa que te hiciste.',
+'Si un día caes, respira y vuelve al camino. Un héroe no es quien nunca falla, sino quien regresa.'];
+let n=0,next=0,credit=2,last=0,ac,max=3.5,words=[];
+function tone(f,d,t='triangle'){try{const o=ac.createOscillator(),a=ac.createGain(),s=ac.currentTime;o.type=t;o.frequency.value=f;a.gain.setValueAtTime(.06,s);a.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(a).connect(ac.destination);o.start();o.stop(s+d)}catch(e){}}
+function load(text){paper.innerHTML='';words=P[n].split(' ').map(w=>{const s=document.createElement('span');s.textContent=w;paper.append(s,' ');return s});next=0;credit=2;last=performance.now();msg.textContent=text}
+function move(e){const i=words.indexOf(document.elementFromPoint(e.clientX,e.clientY));
+if(i<next||i>next+1)return;
+const t=performance.now();credit=Math.min(2,credit+(t-last)/1000*max);last=t;credit-=i-next+1;
+if(credit<-3){tone(120,.6,'sawtooth');load('El hechizo falló. Mini: respira y repite este párrafo.');return}
+msg.textContent=credit<-1?'Mini: ¡Más despacio!':'Mini: Así, muy bien…';
+while(next<=i){words[next++].className='on'}
+tone(400+next*25,.12);
+if(next===words.length)done()}
+function done(){words=[];n++;$('life').style.width=(100-n*100/P.length)+'%';tone(880,.8);
+$('boss').style.transform='translateX(12px) rotate(15deg)';setTimeout(()=>$('boss').style.transform='',300);
+if(n<P.length){msg.textContent='¡Rayo lanzado!';setTimeout(()=>load('Siguiente párrafo.'),1400)}else ask()}
+function ask(){$('boss').textContent='😵';msg.textContent='Mini: Último golpe. Según el texto, ¿quién es un héroe?';paper.innerHTML='';
+for(const [t,ok] of [['Quien nunca falla',0],['Quien regresa al camino',1],['Quien corre más',0]]){const b=document.createElement('button');b.textContent=t;
+b.onclick=()=>{if(!ok){msg.textContent='Mini: Casi. Prueba otra vez.';return}$('boss').textContent='✨';msg.textContent='¡Comandante vencido! +30 XP';[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.5),i*140));paper.innerHTML='';const r=document.createElement('button');r.textContent='Jugar otra vez';r.onclick=()=>{n=0;$('life').style.width='100%';$('boss').textContent='👹';load('Desliza el dedo sobre el texto.')};paper.append(r)};paper.append(b)}}
+paper.addEventListener('pointerdown',e=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(x){}if(e.target.releasePointerCapture&&e.target.hasPointerCapture(e.pointerId))e.target.releasePointerCapture(e.pointerId);move(e)});
+paper.addEventListener('pointermove',e=>{if(e.pressure>0||e.buttons)move(e)});
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{max=+b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+load('Desliza el dedo sobre el texto, palabra por palabra.');
+</script>
+</body>
+</html>

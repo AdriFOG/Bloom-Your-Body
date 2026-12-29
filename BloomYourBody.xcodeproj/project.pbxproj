@@ -9,15 +9,79 @@
 /* Begin PBXBuildFile section */
 		A10000000000000000000001 /* BloomYourBodyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* BloomYourBodyApp.swift */; };
 		A10000000000000000000002 /* Mission.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* Mission.swift */; };
+		A100000000000000000000F3 /* LibraryCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000F3 /* LibraryCatalog.swift */; };
+		A100000000000000000000F5 /* SpellCampaign.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000F5 /* SpellCampaign.swift */; };
 		A10000000000000000000003 /* MissionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* MissionStore.swift */; };
 		A10000000000000000000004 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* ContentView.swift */; };
+		A10000000000000000000005 /* IntroAcceptanceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* IntroAcceptanceStore.swift */; };
+		A10000000000000000000006 /* IntroAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* IntroAudio.swift */; };
+		A10000000000000000000007 /* IntroHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* IntroHaptics.swift */; };
+		A10000000000000000000008 /* IntroScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* IntroScene.swift */; };
+		A10000000000000000000009 /* IntroController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* IntroController.swift */; };
+		A1000000000000000000000A /* IntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* IntroView.swift */; };
+		A1000000000000000000000B /* music.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* music.mp3 */; };
+		A100000000000000000000F2 /* library.json in Resources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000F2 /* library.json */; };
+		A100000000000000000000F6 /* spell-pages.json in Resources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000F6 /* spell-pages.json */; };
+		A1000000000000000000000C /* dark.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* dark.mp3 */; };
+		A1000000000000000000000D /* VT323-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* VT323-Regular.ttf */; };
+		A1000000000000000000000E /* Hero.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* Hero.swift */; };
+		A10000000000000000000010 /* HeroStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* HeroStore.swift */; };
+		A10000000000000000000012 /* HeroSpriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* HeroSpriteView.swift */; };
+		A10000000000000000000013 /* HeroCreatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* HeroCreatorView.swift */; };
+		A1000000000000000000000F /* ReadingSpell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000F /* ReadingSpell.swift */; };
+		A10000000000000000000014 /* ReadingSpellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000014 /* ReadingSpellView.swift */; };
+		A100000000000000000000F1 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000F1 /* LibraryView.swift */; };
+		A100000000000000000000F4 /* LibraryShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000F4 /* LibraryShelf.swift */; };
+		A100000000000000000000F7 /* SpellStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000F7 /* SpellStage.swift */; };
+		A10000000000000000000011 /* MiniNotificationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* MiniNotificationStore.swift */; };
+		A10000000000000000000015 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000015 /* Habit.swift */; };
+		A10000000000000000000016 /* HabitCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* HabitCatalog.swift */; };
+		A10000000000000000000017 /* GardenFlower.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000017 /* GardenFlower.swift */; };
+		A10000000000000000000018 /* OzGardenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000018 /* OzGardenView.swift */; };
+		A10000000000000000000019 /* HabitOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000019 /* HabitOnboardingView.swift */; };
+		A1000000000000000000001A /* HabitCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001A /* HabitCatalogView.swift */; };
+		A1000000000000000000001B /* HabitDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001B /* HabitDetailView.swift */; };
+		A1000000000000000000001C /* HabitAssigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001C /* HabitAssigner.swift */; };
+		A1000000000000000000001D /* BloomAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001D /* BloomAvatar.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A20000000000000000000001 /* BloomYourBodyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BloomYourBodyApp.swift; sourceTree = "<group>"; };
 		A20000000000000000000002 /* Mission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mission.swift; sourceTree = "<group>"; };
+		A200000000000000000000F3 /* LibraryCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryCatalog.swift; sourceTree = "<group>"; };
+		A200000000000000000000F5 /* SpellCampaign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpellCampaign.swift; sourceTree = "<group>"; };
 		A20000000000000000000003 /* MissionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionStore.swift; sourceTree = "<group>"; };
 		A20000000000000000000004 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* IntroAcceptanceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroAcceptanceStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000006 /* IntroAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroAudio.swift; sourceTree = "<group>"; };
+		A20000000000000000000007 /* IntroHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroHaptics.swift; sourceTree = "<group>"; };
+		A20000000000000000000008 /* IntroScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroScene.swift; sourceTree = "<group>"; };
+		A20000000000000000000009 /* IntroController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroController.swift; sourceTree = "<group>"; };
+		A2000000000000000000000A /* IntroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroView.swift; sourceTree = "<group>"; };
+		A2000000000000000000000B /* music.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = music.mp3; sourceTree = "<group>"; };
+		A200000000000000000000F2 /* library.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = library.json; sourceTree = "<group>"; };
+		A200000000000000000000F6 /* spell-pages.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = spell-pages.json; sourceTree = "<group>"; };
+		A2000000000000000000000C /* dark.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = dark.mp3; sourceTree = "<group>"; };
+		A2000000000000000000000D /* VT323-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "VT323-Regular.ttf"; sourceTree = "<group>"; };
+		A2000000000000000000000E /* Hero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hero.swift; sourceTree = "<group>"; };
+		A20000000000000000000010 /* HeroStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000012 /* HeroSpriteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroSpriteView.swift; sourceTree = "<group>"; };
+		A20000000000000000000013 /* HeroCreatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCreatorView.swift; sourceTree = "<group>"; };
+		A2000000000000000000000F /* ReadingSpell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSpell.swift; sourceTree = "<group>"; };
+		A20000000000000000000014 /* ReadingSpellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSpellView.swift; sourceTree = "<group>"; };
+		A200000000000000000000F1 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		A200000000000000000000F4 /* LibraryShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryShelf.swift; sourceTree = "<group>"; };
+		A200000000000000000000F7 /* SpellStage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpellStage.swift; sourceTree = "<group>"; };
+		A20000000000000000000011 /* MiniNotificationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniNotificationStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000015 /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
+		A20000000000000000000016 /* HabitCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCatalog.swift; sourceTree = "<group>"; };
+		A20000000000000000000017 /* GardenFlower.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenFlower.swift; sourceTree = "<group>"; };
+		A20000000000000000000018 /* OzGardenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OzGardenView.swift; sourceTree = "<group>"; };
+		A20000000000000000000019 /* HabitOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitOnboardingView.swift; sourceTree = "<group>"; };
+		A2000000000000000000001A /* HabitCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCatalogView.swift; sourceTree = "<group>"; };
+		A2000000000000000000001B /* HabitDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitDetailView.swift; sourceTree = "<group>"; };
+		A2000000000000000000001C /* HabitAssigner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitAssigner.swift; sourceTree = "<group>"; };
+		A2000000000000000000001D /* BloomAvatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BloomAvatar.swift; sourceTree = "<group>"; };
 		A30000000000000000000001 /* BloomYourBody.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BloomYourBody.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -47,6 +111,8 @@
 				A50000000000000000000003 /* Models */,
 				A50000000000000000000004 /* Store */,
 				A50000000000000000000005 /* Views */,
+				A50000000000000000000006 /* Intro */,
+				A50000000000000000000007 /* Resources */,
 			);
 			path = BloomYourBody;
 			sourceTree = "<group>";
@@ -55,6 +121,14 @@
 			isa = PBXGroup;
 			children = (
 				A20000000000000000000002 /* Mission.swift */,
+				A200000000000000000000F3 /* LibraryCatalog.swift */,
+				A200000000000000000000F5 /* SpellCampaign.swift */,
+				A2000000000000000000000E /* Hero.swift */,
+				A2000000000000000000000F /* ReadingSpell.swift */,
+				A20000000000000000000015 /* Habit.swift */,
+				A20000000000000000000016 /* HabitCatalog.swift */,
+				A20000000000000000000017 /* GardenFlower.swift */,
+				A2000000000000000000001C /* HabitAssigner.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -63,6 +137,8 @@
 			isa = PBXGroup;
 			children = (
 				A20000000000000000000003 /* MissionStore.swift */,
+				A20000000000000000000010 /* HeroStore.swift */,
+				A20000000000000000000011 /* MiniNotificationStore.swift */,
 			);
 			path = Store;
 			sourceTree = "<group>";
@@ -71,8 +147,44 @@
 			isa = PBXGroup;
 			children = (
 				A20000000000000000000004 /* ContentView.swift */,
+				A20000000000000000000012 /* HeroSpriteView.swift */,
+				A20000000000000000000013 /* HeroCreatorView.swift */,
+				A20000000000000000000014 /* ReadingSpellView.swift */,
+				A20000000000000000000018 /* OzGardenView.swift */,
+				A20000000000000000000019 /* HabitOnboardingView.swift */,
+				A2000000000000000000001A /* HabitCatalogView.swift */,
+				A2000000000000000000001B /* HabitDetailView.swift */,
+				A200000000000000000000F1 /* LibraryView.swift */,
+				A200000000000000000000F4 /* LibraryShelf.swift */,
+				A200000000000000000000F7 /* SpellStage.swift */,
+				A2000000000000000000001D /* BloomAvatar.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000006 /* Intro */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000005 /* IntroAcceptanceStore.swift */,
+				A20000000000000000000006 /* IntroAudio.swift */,
+				A20000000000000000000007 /* IntroHaptics.swift */,
+				A20000000000000000000008 /* IntroScene.swift */,
+				A20000000000000000000009 /* IntroController.swift */,
+				A2000000000000000000000A /* IntroView.swift */,
+			);
+			path = Intro;
+			sourceTree = "<group>";
+		};
+		A50000000000000000000007 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000000B /* music.mp3 */,
+				A200000000000000000000F2 /* library.json */,
+				A200000000000000000000F6 /* spell-pages.json */,
+				A2000000000000000000000C /* dark.mp3 */,
+				A2000000000000000000000D /* VT323-Regular.ttf */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -84,6 +196,7 @@
 			buildPhases = (
 				A70000000000000000000001 /* Sources */,
 				A40000000000000000000001 /* Frameworks */,
+				A70000000000000000000002 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -121,6 +234,21 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		A70000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000000B /* music.mp3 in Resources */,
+				A100000000000000000000F2 /* library.json in Resources */,
+				A100000000000000000000F6 /* spell-pages.json in Resources */,
+				A1000000000000000000000C /* dark.mp3 in Resources */,
+				A1000000000000000000000D /* VT323-Regular.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		A70000000000000000000001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -128,8 +256,35 @@
 			files = (
 				A10000000000000000000001 /* BloomYourBodyApp.swift in Sources */,
 				A10000000000000000000002 /* Mission.swift in Sources */,
+				A100000000000000000000F3 /* LibraryCatalog.swift in Sources */,
+				A100000000000000000000F5 /* SpellCampaign.swift in Sources */,
 				A10000000000000000000003 /* MissionStore.swift in Sources */,
 				A10000000000000000000004 /* ContentView.swift in Sources */,
+				A10000000000000000000005 /* IntroAcceptanceStore.swift in Sources */,
+				A10000000000000000000006 /* IntroAudio.swift in Sources */,
+				A10000000000000000000007 /* IntroHaptics.swift in Sources */,
+				A10000000000000000000008 /* IntroScene.swift in Sources */,
+				A10000000000000000000009 /* IntroController.swift in Sources */,
+				A1000000000000000000000A /* IntroView.swift in Sources */,
+				A1000000000000000000000E /* Hero.swift in Sources */,
+				A10000000000000000000010 /* HeroStore.swift in Sources */,
+				A10000000000000000000012 /* HeroSpriteView.swift in Sources */,
+				A10000000000000000000013 /* HeroCreatorView.swift in Sources */,
+				A1000000000000000000000F /* ReadingSpell.swift in Sources */,
+				A10000000000000000000014 /* ReadingSpellView.swift in Sources */,
+				A100000000000000000000F1 /* LibraryView.swift in Sources */,
+				A100000000000000000000F4 /* LibraryShelf.swift in Sources */,
+				A100000000000000000000F7 /* SpellStage.swift in Sources */,
+				A10000000000000000000011 /* MiniNotificationStore.swift in Sources */,
+				A10000000000000000000015 /* Habit.swift in Sources */,
+				A10000000000000000000016 /* HabitCatalog.swift in Sources */,
+				A10000000000000000000017 /* GardenFlower.swift in Sources */,
+				A10000000000000000000018 /* OzGardenView.swift in Sources */,
+				A10000000000000000000019 /* HabitOnboardingView.swift in Sources */,
+				A1000000000000000000001A /* HabitCatalogView.swift in Sources */,
+				A1000000000000000000001B /* HabitDetailView.swift in Sources */,
+				A1000000000000000000001C /* HabitAssigner.swift in Sources */,
+				A1000000000000000000001D /* BloomAvatar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -147,6 +302,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_NSUserNotificationsUsageDescription = "Mini puede enviarte avisos amables para cuidar tus hábitos. Puedes apagarlos cuando quieras.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -174,6 +330,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_NSUserNotificationsUsageDescription = "Mini puede enviarte avisos amables para cuidar tus hábitos. Puedes apagarlos cuando quieras.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;

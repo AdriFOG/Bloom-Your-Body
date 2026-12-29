@@ -1,0 +1,431 @@
+[
+  {
+    "id": "leo-ztd",
+    "topic": "Organización",
+    "title": "Zen To Done",
+    "author": "Leo Babauta",
+    "start": 1,
+    "url": "https://zenhabits.net/files/Zen-to-Done.pdf",
+    "edition": {
+      "source": "https://zenhabits.net/zen-to-done/",
+      "pages": 83,
+      "sha256": "95ea9d36eab0adfb47c6254ef2ccb4d25538f14aab0bff27ab0942f47afb68e6",
+      "summary": "Cómo elegir una tarea, hacerle sitio en el día y volver a empezar cuando el plan se complica.",
+      "chapters": [
+        {
+          "title": "¿Por qué ZTD?",
+          "page": 7
+        },
+        {
+          "title": "Una vista de conjunto",
+          "page": 11
+        },
+        {
+          "title": "La versión mínima",
+          "page": 17
+        },
+        {
+          "title": "Cómo formar los diez hábitos",
+          "page": 20
+        },
+        {
+          "title": "Recopilar",
+          "page": 24
+        },
+        {
+          "title": "Procesar",
+          "page": 28
+        },
+        {
+          "title": "Planificar",
+          "page": 32,
+          "reading": {
+            "id": "saludo",
+            "category": "tareas",
+            "mission": "Saludar a Mini al empezar el día",
+            "title": "Un saludo antes de la lista",
+            "excerptPage": 32,
+            "translation": "Tienes una lista de cosas por hacer y un día entero por estrenar. ¿Qué vas a hacer hoy? Las decisiones que tomas sobre qué hacer cada semana, cada día y en cada momento forman, en conjunto, lo que llamamos flujo de trabajo.",
+            "story": "En la entrada de Oz hay una mesa de mapas. Cada mañana alguien deja encima un camino nuevo. El del huerto, el del molino, el del puente que lleva semanas sin barandilla. Mini intenta desplegarlos todos y acaba debajo de una montaña de papel.\n\nUn día te oye decir «buenos días» y asoma la cabeza. Te pregunta a dónde te gustaría llegar antes de que caiga la tarde. Doblas el mapa del huerto y te lo guardas en el bolsillo. Los demás pueden esperar aquí.\n\nUn saludo puede servir para eso. Antes de mirar lo pendiente, darte un momento para elegir qué merece tu atención. A veces será algo tan concreto como devolver una llamada o encontrar las llaves.",
+            "practice": "Si hoy solo pudieras llevarte un mapa, ¿cuál elegirías?"
+          }
+        },
+        {
+          "title": "Hacer",
+          "page": 35,
+          "reading": {
+            "id": "cama",
+            "category": "tareas",
+            "mission": "Hacer la cama",
+            "title": "La esquina de la manta",
+            "excerptPage": 35,
+            "translation": "El hábito de hacer es la clave del sistema ZTD. Falta en muchos otros sistemas de productividad y, sin embargo, es el más importante. Si al final no haces las tareas de tu lista, todo lo demás solo sirve para mantenerte ocupado.",
+            "story": "La cama está sin hacer. También hay libros en el suelo, una taza vacía y una silla que ha desaparecido bajo la ropa. En tu cabeza, tirar de la manta ya significa ordenar la habitación entera. Con razón te quedas en la puerta.\n\nMini se sube a la cama y agarra una esquina. Tú tomas la otra. Al estirar la manta, la almohada cae al suelo y los dos se ríen. Un minuto después la cama está lista. Los libros siguen donde estaban.\n\nDar un final claro a una tarea ayuda a decidir cuándo parar. Si hoy querías hacer la cama, ya puedes salir de la habitación. Los libros tendrán su turno.",
+            "practice": "Piensa en una tarea de hoy. ¿Qué señal visible te dirá que ya terminaste?"
+          }
+        },
+        {
+          "title": "Un sistema sencillo y fiable",
+          "page": 39
+        },
+        {
+          "title": "Organizar",
+          "page": 44,
+          "reading": {
+            "id": "orden",
+            "category": "tareas",
+            "mission": "Guardar una cosa en su sitio",
+            "title": "El viaje de las llaves",
+            "excerptPage": 44,
+            "translation": "¿Hay papeles esparcidos por todo tu escritorio? ¿Buscas las llaves del coche todos los días? ¿Sabes, en este preciso instante, dónde está cada una de tus cosas?",
+            "story": "Las llaves del invernadero viven en una caja preciosa al fondo de un cajón. En teoría. En la práctica aparecen en el bolsillo del abrigo, junto al pan y, una vez, dentro de una maceta.\n\nMini propone seguirlas durante una tarde. Cuando vuelves con las manos ocupadas, dejas las llaves en la primera superficie libre para poder soltar las bolsas. La caja queda a seis pasos y hace falta una mano más para abrirla.\n\nPruebas a colocar un cuenco junto a la entrada. Mañana sabrás si funciona. Si las llaves vuelven a acabar en otro lugar, tendrás una pista más sobre dónde te resulta cómodo guardarlas.",
+            "practice": "Elige un objeto que suelas perder. ¿Dónde lo sueltas de manera natural?"
+          }
+        },
+        {
+          "title": "Revisar",
+          "page": 48
+        },
+        {
+          "title": "Simplificar",
+          "page": 51
+        },
+        {
+          "title": "Crear rutinas",
+          "page": 56,
+          "reading": {
+            "id": "manos",
+            "category": "higiene",
+            "mission": "Lavarse las manos",
+            "title": "Una pista junto al lavabo",
+            "excerptPage": 56,
+            "translation": "Crea rutinas diarias y semanales para darle más orden y calma a tu día y a tu semana. Las rutinas también pueden simplificar mucho tu jornada laboral y tu vida personal. El día se vuelve menos caótico y complicado, puedes agrupar las tareas parecidas y hacerlas juntas, y te aseguras de hacer lo que de verdad necesitas hacer.",
+            "story": "Mini ha puesto una cinta en la puerta, una campana en la cocina y una nota en el espejo. Al cabo de unos días ya nadie recuerda qué significaba cada una. La campana, por cierto, le encanta al gato.\n\nEnsayáis algo más sencillo. Al volver del jardín, los guantes se quedan en su gancho y el camino continúa hasta el lavabo. Allí hay jabón y una toalla a mano. El final de una actividad sirve de aviso para la siguiente.\n\nUna rutina se parece a un sendero. Si un día encuentras una rama en medio, puedes apartarla y seguir. Si cada día tropiezas con la misma rama, quizá convenga mover el gancho.",
+            "practice": "¿Qué paso de tu rutina de llegada te gustaría conectar con el lavado de manos?"
+          }
+        },
+        {
+          "title": "Descubrir lo que te apasiona",
+          "page": 60
+        },
+        {
+          "title": "Un día con Zen To Done",
+          "page": 66
+        },
+        {
+          "title": "Preguntas frecuentes",
+          "page": 70
+        },
+        {
+          "title": "Recursos",
+          "page": 77
+        }
+      ]
+    }
+  },
+  {
+    "id": "leo-contentment",
+    "topic": "Aceptación",
+    "title": "The Little Book of Contentment",
+    "author": "Leo Babauta",
+    "start": 1,
+    "url": "https://zenhabits.s3.amazonaws.com/Little%20Book%20of%20Contentment.pdf",
+    "edition": {
+      "source": "https://zenhabits.net/little-book/",
+      "pages": 111,
+      "sha256": "acb839f342a71bb471b57d248977a27329b06d405814cf6fa20defd67ca44dde",
+      "summary": "Una mirada a la comparación, la confianza y las cosas agradables que pasan inadvertidas en un día corriente.",
+      "chapters": [
+        {
+          "title": "El acuerdo",
+          "page": 6
+        },
+        {
+          "title": "La raíz del problema",
+          "page": 8
+        },
+        {
+          "title": "Qué es sentirse a gusto y por qué importa",
+          "page": 12
+        },
+        {
+          "title": "El camino hacia la satisfacción",
+          "page": 14
+        },
+        {
+          "title": "Estar a gusto y seguir actuando",
+          "page": 17
+        },
+        {
+          "title": "Compararte con lo que te falta",
+          "page": 21
+        },
+        {
+          "title": "Observa tus ideales y expectativas",
+          "page": 23
+        },
+        {
+          "title": "Publicidad y fantasías",
+          "page": 27
+        },
+        {
+          "title": "Construir confianza",
+          "page": 30
+        },
+        {
+          "title": "Quererte",
+          "page": 35,
+          "reading": {
+            "id": "cara",
+            "category": "higiene",
+            "mission": "Lavarse la cara",
+            "title": "El espejo del taller",
+            "excerptPage": 38,
+            "translation": "Prueba a mirar tu cuerpo y tu cara sin juzgarlos. Acéptalos tal como son, sin pensar «ojalá fueran diferentes».",
+            "story": "En el taller hay un espejo antiguo con una grieta diminuta. Cuando te acercas, la luz se parte en dos. Mini usa el reflejo para comprobar si aún tiene pintura en la nariz. Tú, casi sin darte cuenta, empiezas a hacer una lista de cosas que cambiarías de tu cara.\n\nPor un instante puedes dejar la lista a un lado. El agua está tibia. La toalla tiene un borde áspero y un centro suave. Hay una gota que se empeña en bajar hasta el codo.\n\nPuedes cuidarte incluso en una mañana en la que te cuesta mirarte con cariño. Si el espejo te incomoda, también puedes fijarte solo en la sensación del agua.",
+            "practice": "¿Qué detalle haría más agradable este momento para ti?"
+          }
+        },
+        {
+          "title": "Buscar fuera la felicidad",
+          "page": 39
+        },
+        {
+          "title": "De dónde viene la felicidad",
+          "page": 44,
+          "reading": {
+            "id": "fruta",
+            "category": "salud",
+            "mission": "Comer una fruta",
+            "title": "La mandarina del mercado",
+            "excerptPage": 44,
+            "translation": "Vale la pena detenerse un momento a pensar de dónde viene la felicidad. ¿De que alguien te quiera, de disfrutar de una comida fantástica, de tener un cuerpo estupendo, de relajarte en la playa o de tomar una buena taza de café?",
+            "story": "El puesto de fruta del mercado ya está cerrando. Mini trae dos mandarinas y se sienta contigo a esperar el tranvía. La primera desaparece mientras buscáis el horario. Al abrir la segunda, una pequeña nube de perfume se queda en tus dedos.\n\nTe acuerdas de alguien que pelaba la fruta de una sola vez y dejaba la cáscara en forma de espiral. Intentas hacerlo. Se rompe a la mitad y Mini se queda con un pedazo que parece un bigote.\n\nA veces la diferencia entre dos momentos casi idénticos está en lo que alcanzamos a notar. El sabor puede ser agradable, demasiado ácido o sencillamente corriente. Cualquiera de esas respuestas sirve.",
+            "practice": "La próxima vez que comas una fruta, ¿qué notas primero, el aroma, la textura o algún recuerdo?"
+          }
+        },
+        {
+          "title": "Encontrar la felicidad en tu interior",
+          "page": 47,
+          "reading": {
+            "id": "agua",
+            "category": "salud",
+            "mission": "Beber un vaso de agua",
+            "title": "Lo que cabe en un vaso",
+            "excerptPage": 49,
+            "translation": "Fíjate bien en lo que comes y en el café, el agua, el té o el vino que bebes… ¿Qué notas? ¿Hay algo bueno que puedas apreciar, algo que te haga sentir alegría por estar aquí?",
+            "story": "Mini te pide que describas el vaso que tienes delante. Dices que es transparente y que está medio lleno. Cuando lo levantas aparece un círculo de luz en la mesa. Si lo inclinas un poco, el círculo se convierte en una luna.\n\nPrueba ahora a prestar la misma atención al primer sorbo. Tal vez el agua esté más fría de lo que esperabas. Quizá notes la marca que deja el borde en los labios o el pequeño ruido al apoyar el vaso.\n\nHay momentos que solemos pasar por alto porque estamos pensando en el siguiente. Uno de ellos puede convertirse en una pausa breve, aunque el resto del día siga lleno de cosas por resolver.",
+            "practice": "Busca un detalle que no habías visto antes. Puedes quedártelo para ti."
+          }
+        },
+        {
+          "title": "Cómo reaccionamos ante los demás",
+          "page": 51
+        },
+        {
+          "title": "Tu valor y las acciones de los demás",
+          "page": 57
+        },
+        {
+          "title": "Conservar tu identidad en pareja",
+          "page": 62
+        },
+        {
+          "title": "Sentirte bien y conocer gente",
+          "page": 69
+        },
+        {
+          "title": "La envidia",
+          "page": 74
+        },
+        {
+          "title": "Prácticas de aceptación personal",
+          "page": 76
+        },
+        {
+          "title": "Preguntas frecuentes",
+          "page": 81
+        },
+        {
+          "title": "Conclusión",
+          "page": 100
+        },
+        {
+          "title": "Resumen de las propuestas",
+          "page": 104
+        }
+      ]
+    }
+  },
+  {
+    "id": "leo-skill",
+    "topic": "Soltar expectativas",
+    "title": "The One Skill",
+    "author": "Leo Babauta",
+    "start": 1,
+    "url": "https://zenhabits.s3.amazonaws.com/The%20One%20Skill%20-%20Leo%20Babauta.pdf",
+    "edition": {
+      "source": "https://zenhabits.net/lg/",
+      "pages": 76,
+      "sha256": "676e8e2fb4480f3e2b636f4d5b02c15eac77f16e610dd8a3386a47d81981894e",
+      "summary": "Qué pasa entre una distracción y el momento de volver a lo que estabas haciendo. Una guía para practicar ese regreso.",
+      "chapters": [
+        {
+          "title": "Por qué soltar",
+          "page": 7
+        },
+        {
+          "title": "Cuando posponemos algo",
+          "page": 11,
+          "reading": {
+            "id": "paseo",
+            "category": "salud",
+            "mission": "Dar un paseo corto",
+            "title": "Hasta el primer farol",
+            "excerptPage": 12,
+            "translation": "Todos dejamos cosas para después. ¿Por qué? Por miedo a fracasar, a enfrentarnos a algo difícil, incómodo o confuso. ¿Y de dónde viene ese miedo? De un ideal. Imaginamos que tendremos éxito, que todo resultará cómodo y bastante fácil, que sabremos lo que estamos haciendo.",
+            "story": "Guardaste para hoy un paseo por el camino amarillo. En tu imaginación era una tarde larga, el cielo estaba despejado y te acompañaba alguien con muchas historias que contar. Ahora el cielo está gris y tienes un rato mucho más corto.\n\nMini señala el primer farol de la calle. Desde aquí apenas se distingue el dibujo del cristal. Podríais acercaros a verlo y regresar. Si hoy prefieres quedarte, el farol seguirá ahí mañana.\n\nA veces aplazamos una idea porque la versión que imaginamos ya no cabe en el día que tenemos. Separar lo que querías hacer de las condiciones que habías imaginado abre otras posibilidades. Quizá lo que te apetecía era simplemente cambiar de paisaje.",
+            "practice": "Si te apetece salir y es seguro hacerlo, ¿qué lugar cercano te gustaría volver a mirar?"
+          }
+        },
+        {
+          "title": "El miedo",
+          "page": 14
+        },
+        {
+          "title": "Personas con las que cuesta tratar",
+          "page": 17
+        },
+        {
+          "title": "Las distracciones",
+          "page": 20,
+          "reading": {
+            "id": "ventana",
+            "category": "tareas",
+            "mission": "Abrir la ventana un momento",
+            "title": "El sonido que vuelve",
+            "excerptPage": 21,
+            "translation": "Las distracciones son la otra cara de la procrastinación. Concentrarnos en una sola cosa nos resulta incómodo o difícil, así que nos dejamos llevar por las distracciones. Son cómodas y fáciles. Se nos dan bien.",
+            "story": "En la torre de Oz cada ventana da a una plaza distinta. En una afinan violines. En otra descargan sacos de harina. Mini abre tres a la vez y trata de seguir las tres conversaciones. Cuando vuelve a su carta ha olvidado a quién iba dirigida.\n\nA veces basta una interrupción mucho más pequeña. Lees un mensaje, luego otro, y al volver tienes que reconstruir lo que estabas haciendo. Antes de una pausa puedes dejarte una pista. Una palabra al margen, el libro abierto por la página exacta o una frase a medio escribir.\n\nCuando vuelvas a la mesa, esa pequeña señal te permitirá retomar el hilo sin depender de la memoria.",
+            "practice": "Antes de acercarte a la ventana, ¿qué pista podrías dejarte para regresar a tu tarea?"
+          }
+        },
+        {
+          "title": "Los hábitos",
+          "page": 23,
+          "reading": {
+            "id": "dientes",
+            "category": "higiene",
+            "mission": "Cepillarse los dientes",
+            "title": "El último capítulo de la noche",
+            "excerptPage": 24,
+            "translation": "Crear un hábito nuevo es bastante sencillo. Practicas el hábito que deseas, por ejemplo hacer ejercicio, justo después de una señal, como el café de la mañana. Lo repites tantas veces que se vuelve automático. Al cabo de un tiempo, cuando aparece la señal, surge por sí solo el impulso de realizar la acción.",
+            "story": "Cada noche Mini lee un cuento y promete que, al cerrar el libro, irá a cepillarse los dientes. El problema aparece cuando el cuento termina con una puerta entreabierta. Hay que leer una página más. Y después otra.\n\nUna noche prueba a cambiar el orden. Deja el libro junto a la almohada, prepara el cepillo y se ocupa primero de su rutina. Cuando vuelve, la puerta del cuento sigue entreabierta.\n\nEn la página del libro de Babauta, la idea parece muy sencilla. En una casa de verdad hay cansancio, horarios distintos y finales que dejan con ganas de más. Puedes probar dónde encaja mejor una costumbre y cambiar de idea si hace falta.",
+            "practice": "¿Qué momento de tu noche se repite incluso cuando cambian los planes?"
+          }
+        },
+        {
+          "title": "Las posesiones",
+          "page": 26
+        },
+        {
+          "title": "La resistencia de otras personas",
+          "page": 29
+        },
+        {
+          "title": "El cambio",
+          "page": 32
+        },
+        {
+          "title": "La pérdida",
+          "page": 35
+        },
+        {
+          "title": "Aprender a soltar",
+          "page": 39
+        },
+        {
+          "title": "Reconocer las señales",
+          "page": 42
+        },
+        {
+          "title": "Ver el ideal",
+          "page": 45
+        },
+        {
+          "title": "Reconocer el daño",
+          "page": 48
+        },
+        {
+          "title": "Soltar con cariño",
+          "page": 51
+        },
+        {
+          "title": "Ver la realidad",
+          "page": 53
+        },
+        {
+          "title": "Practicar las habilidades",
+          "page": 55
+        },
+        {
+          "title": "Cómo actuar después de soltar",
+          "page": 60
+        },
+        {
+          "title": "Qué significa y qué no significa soltar",
+          "page": 62
+        },
+        {
+          "title": "Ejemplos de la vida diaria",
+          "page": 67
+        },
+        {
+          "title": "Por dónde seguir",
+          "page": 74
+        }
+      ]
+    }
+  },
+  {
+    "id": "habitos",
+    "topic": "Salud",
+    "title": "Cuidado de la salud familiar",
+    "author": "IMSS",
+    "start": 129,
+    "url": "https://www.imss.gob.mx/sites/all/statics/salud/guias_salud/Guia-Cuidado-Salud-Familiar-2024.pdf"
+  },
+  {
+    "id": "higiene",
+    "topic": "Higiene",
+    "title": "Cinco claves para preparar alimentos seguros",
+    "author": "OMS",
+    "start": 1,
+    "url": "https://www.who.int/docs/default-source/food-safety/five-keys-to-safer-food-poster/5kys-spanish.pdf"
+  },
+  {
+    "id": "estima",
+    "topic": "Autoestima",
+    "title": "Mejore su autoestima",
+    "author": "Servicio Andaluz de Salud",
+    "start": 3,
+    "url": "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/sites/default/files/sincfiles/wsas-media-pdf_publicacion/2020/18_guia_autoestima.pdf"
+  },
+  {
+    "id": "dinero",
+    "topic": "Economía",
+    "title": "Cómo hacer un presupuesto",
+    "author": "CONDUSEF",
+    "start": 2,
+    "url": "https://www.condusef.gob.mx/documentos/288615_Conduguia-como_hacer_un_presupuesto.pdf"
+  },
+  {
+    "id": "estres",
+    "topic": "Psicología",
+    "title": "En tiempos de estrés, haz lo que importa",
+    "author": "OPS / OMS",
+    "start": 10,
+    "url": "https://iris.paho.org/bitstream/handle/10665.2/55829/9789275323939_spa.pdf?isAllowed=y&sequence=1",
+    "alternate": "https://www.who.int/docs/default-source/mental-health/sh-2020-spa-3-web.pdf"
+  }
+]

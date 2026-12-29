@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom Your Body: intro</title>
+<meta name="claude:search" content="Prototipo de la intro de un juego en pixel art: un bosque oscuro con tormenta, una luz que abre las nubes y un diálogo de bienvenida al mundo de Oz. Se toca para avanzar.">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#f4f1de;--gold:#ffd966;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:VT323,monospace}
+body{display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
+.bar{background:var(--bg);text-align:center;padding:8px 16px;flex:0 0 auto}
+#top{display:flex;justify-content:flex-end;gap:8px;min-height:40px}
+#bot{height:130px;font-size:25px;line-height:1.1;display:flex;align-items:center;justify-content:center}
+#stage{flex:1;min-height:0;position:relative}
+canvas{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
+#title{position:absolute;inset:30% 12px auto;text-align:center;font-size:42px;color:var(--gold);text-shadow:3px 3px #000;display:none}
+button{font:20px VT323,monospace;background:var(--bg);color:var(--fg);border:2px solid var(--fg);padding:4px 12px}
+</style>
+</head>
+<body>
+<div class="bar" id="top"><button id="mute">Sonido: sí</button><button id="skip">Saltar</button></div>
+<div id="stage"><canvas id="c" width="180" height="300"></canvas><div id="title">¡BIENVENIDO AL MUNDO DE OZ!</div></div>
+<div class="bar" id="bot">Toca para empezar</div>
+<audio id="song" src="music.mp3" preload="auto" loop></audio>
+<audio id="dark" src="dark.mp3" preload="auto" loop></audio>
+<script>
+const $=id=>document.getElementById(id),g=$('c').getContext('2d'),bot=$('bot');
+let ac,muted=false,t0=null,flash=0,beam=0,talk=-1,timers=[],typer;
+function tone(f,d,type='square',v=.05,end){if(muted||!ac)return;const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(end)o.frequency.exponentialRampToValueAtTime(end,n+d);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(a).connect(ac.destination);o.start();o.stop(n+d)}
+function noise(d,v,cut){if(muted||!ac)return;const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();s.buffer=b;f.frequency.value=cut;a.gain.value=v;s.connect(f).connect(a).connect(ac.destination);s.start()}
+const thunder=v=>{flash=1;noise(2,v,400)};
+function say(text,speed=45){clearInterval(typer);let i=0;bot.textContent='';typer=setInterval(()=>{bot.textContent=text.slice(0,++i);if(i%2)tone(520,.03,'square',.02);if(i>=text.length)clearInterval(typer)},speed)}
+const lines=['Mini: ¡Por fin despiertas! Soy Mini, tu nueva amiga. ▼','Mini: Has reencarnado en Oz. Tu antiguo yo firmó un contrato… ▼','Mini: El Rey Demonio ataca el reino Esmeralda. ▼','Mini: Cada hábito te hará más fuerte. Algún día lo derrotaremos juntos. ▼','Mini: ¡Gracias por aceptar! Ahora cuéntame de ti, héroe. ▼','Fin del prototipo. Toca para verlo otra vez.'];
+const G={};let on=false;
+function fade(id,to,sec){if(!G[id]){G[id]=ac.createGain();G[id].gain.value=0;ac.createMediaElementSource($(id)).connect(G[id]).connect(ac.destination)}const p=G[id].gain,n=ac.currentTime;p.cancelScheduledValues(n);p.setValueAtTime(p.value,n);p.linearRampToValueAtTime(to,n+sec+.01)}
+function song(){const m=$('song');m.muted=muted;if(on)return;on=true;fade('dark',0,.8);setTimeout(()=>{if(on)$('dark').pause()},900);fade('song',.6,3);m.play().catch(()=>{})}
+function mini(){song();fade('song',.35,2);timers.forEach(clearTimeout);$('title').style.display='none';beam=0;yesAt=yesAt||1;noAt=0;talk=0;tone(660,.1);setTimeout(()=>tone(990,.15),100);say(lines[0])}
+function start(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();t0=performance.now();talk=-1;beam=0;yesAt=noAt=0;$('song').pause();$('song').currentTime=0;$('title').style.display='none';
+const at=(s,f)=>timers.push(setTimeout(f,s*1000));timers.forEach(clearTimeout);timers=[];
+on=false;fade('song',0,0);const m=$('song');m.muted=true;m.play().then(()=>{if(on){m.muted=muted;return}m.pause();m.currentTime=0;m.muted=muted}).catch(()=>{});
+noise(9,.06,1500);const d=$('dark');d.currentTime=0;fade('dark',.7,2);d.muted=muted;d.play().catch(()=>{});
+at(1,()=>{thunder(.5);say('Dicen que los héroes no nacen…',80)});
+at(6,()=>{thunder(1);tone(90,.6,'sine',.4,40);say('…SE CREAN.',120)});
+at(9,()=>{beam=.01;fade('dark',0,2.4);flash=1.2;noise(2.5,1,250);tone(90,1.4,'sine',.6,28);
+$('c').animate(Array.from({length:30},(_,i)=>{const k=i<29?14*(1-i/29):0;return{transform:`translate(${(Math.random()-.5)*k*2}px,${(Math.random()-.5)*k*2}px) scale(${1+k/110})`}}),{duration:1800});
+if(navigator.vibrate)navigator.vibrate([200,60,300]);bot.textContent='';tone(220,2.5,'triangle',.08,1320)});
+at(11.5,()=>{flash=1.5;song();magic()});
+at(14.5,()=>ask('¿Aceptas entrar al mundo de Oz?'))}
+let yesAt=0,noAt=0;
+function accept(){yesAt=performance.now();beam=0;$('title').style.display='none';clearInterval(typer);bot.textContent='';[392,523,659,784,1047,1319].forEach((f,i)=>timers.push(setTimeout(()=>tone(f,.9,'triangle',.07),i*130)));fade('song',.7,1);timers.push(setTimeout(mini,4000))}
+function refuse(){noAt=performance.now();$('title').style.display='none';clearInterval(typer);bot.textContent='';fade('song',0,2);tone(110,3,'sawtooth',.08,30);noise(3,.5,150);
+timers.push(setTimeout(()=>say('Entonces el Rey Demonio ganó… y toda la luz se perdió.',70),2200))}
+function magic(){const t=$('title');t.innerHTML='';t.style.display='block';let n=0;
+for(const word of '¡BIENVENIDO AL MUNDO DE OZ!'.split(' ')){const w=document.createElement('span');w.style.whiteSpace='nowrap';t.append(w,' ');
+for(const ch of word){const l=document.createElement('span');l.textContent=ch;l.style.cssText='display:inline-block;opacity:0';w.append(l);const i=n++;
+timers.push(setTimeout(()=>{l.style.opacity=1;l.animate([{transform:'scale(2.6) translateY(-8px)',textShadow:'0 0 30px #fff,0 0 50px #ffd966'},{transform:'scale(1)',textShadow:'0 0 8px #ffd966,3px 3px #000'}],{duration:600,fill:'forwards'});tone(700+i*55,.3,'triangle',.06,1400+i*55)},i*65))}}}
+function ask(q){clearInterval(typer);bot.innerHTML='<div>'+q+'<br><button id="yes">Sí, acepto</button> <button id="no">Todavía no</button></div>'}
+document.body.onclick=e=>{if(e.target.id==='yes')return accept();if(e.target.id==='no')return refuse();
+if(noAt&&e.target.id!=='mute'&&e.target.id!=='skip'){if(performance.now()-noAt>6500){noAt=0;$('title').style.display='block';fade('song',.6,2);ask('La luz aún puede volver. ¿Aceptas entrar al mundo de Oz?')}return}
+if(e.target.id==='mute'){muted=!muted;$('song').muted=$('dark').muted=muted;e.target.textContent='Sonido: '+(muted?'no':'sí');if(ac)muted?ac.suspend():ac.resume();return}
+if(e.target.id==='skip'){if(t0===null)start();mini();return}
+if(t0===null||talk===lines.length-1)return start();
+if(talk>=0)say(lines[++talk])};
+const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w,h)};
+function tree(x,y,s,c){for(let i=0;i<s;i++)R(x-i/2,y+i,i+1,1,c);R(x-1,y+s,3,10,c)}
+function draw(now){
+R(0,0,180,300,'#3b4050');
+const q=yesAt?Math.max(0,Math.min(1,(now-yesAt)/3000)):0;
+if(q){g.globalAlpha=q;const sky=g.createLinearGradient(0,0,0,230);sky.addColorStop(0,'#2f8fe8');sky.addColorStop(1,'#bdeaff');R(0,0,180,300,sky);R(140,22,18,18,'#fff3a0')}
+g.globalAlpha=1-q;
+for(let i=0;i<14;i++){let x=(i*37+now/200)%240-40,y=10+i*29%80;x+=(x<66?-1:1)*q*220;R(x,y,48,12,'#555b6b');R(x+8,y-6,28,8,'#666d7d')}
+g.globalAlpha=q;for(let i=0;i<4;i++){const x=(i*61+now/300)%230-40,y=30+i*23%60;R(x,y,32,8,'#fff');R(x+7,y-5,17,6,'#fff')}
+g.globalAlpha=1;
+if(q>0&&q<1){g.save();g.globalAlpha=1-q;g.strokeStyle='#fff';for(const [k,w] of [[1,12],[.75,4],[.5,2]]){g.lineWidth=w;g.beginPath();g.arc(90,40,q*260*k,0,7);g.stroke()}
+for(let i=0;i<16;i++){const n=i*.393+q*3;R(90+Math.cos(n)*q*190,40+Math.sin(n)*q*190,4,4,'#ffd966')}g.restore()}
+if(beam){if(beam<1)beam=Math.min(1,beam+.008);const w=beam*70;g.globalAlpha=.55;R(90-w/2,0,w,240,'#ffe9a8');g.globalAlpha=.8;R(90-w/4,0,w/2,240,'#fff8d6');g.globalAlpha=1}
+for(const [x,w,y] of [[30,16,150],[50,14,122],[68,12,140],[82,18,98],[104,14,132],[122,16,115],[140,14,155]]){R(x,y,w,225-y,'#1f6b52');R(x,y,3,225-y,'#2f9470');
+R(x,y-7,4,7,'#1f6b52');R(x+w-5,y-3,5,3,'#1f6b52');R(x+w/2,y+9,3,6,'#0b2b22');R(x+w/2-3,y+28,3,6,(now/400+x|0)%5?'#0b2b22':'#ff9b3d');
+for(let k=0;k<12;k++)R(x+w/2+(k%3),y+40+k*3,1,3,'#0b2b22');
+for(let k=0;k<5;k++){const p=(now/60+k*14+x)%70;if(x%4<2)R(x+w/2+Math.sin(p/9)*5,y-p,4,3,'#2b2f3a')}}
+for(const [x,y,o] of [[36,158,0],[74,132,500],[111,142,950],[146,162,1300],[90,108,1700]]){const t=(now+o)%2200;if(t<550){const r=2+t/55|0;
+for(let k=0;k<8;k++){const a=k*.785;R(x+Math.cos(a)*r,y+Math.sin(a)*r,3,3,t<300?'#ff9b3d':'#c0472f')}
+if(t<250){R(x-3,y-3,7,7,'#ffd966');R(x-1,y-1,3,3,'#fff')}else R(x-3,y-5-t/80,6,5,'#2b2f3a')}}
+for(let i=0;i<22;i++)R(i*9-3,214+i*7%11,11,14,i%2?'#245846':'#1a4436');
+R(0,225,180,75,'#0c1414');
+for(const [x,y] of [[2,135],[20,185],[160,180],[178,128]])tree(x,y,55,'#0a1010');
+for(let i=0;i<13;i++)tree(i*15,238+i*17%20,22,'#0a1010');
+if(beam<1&&!yesAt)for(let i=0;i<60;i++)R((i*53+now/9)%180,(i*91+now/2.5)%300,1,4,'#8d9bb5');
+if(talk>=0){const y=145+Math.sin(now/300)*5|0,f=Math.sin(now/90)*2|0;
+const E=(cx,cy,rx,ry,c)=>{for(let d=-ry;d<=ry;d++){const w=Math.round(rx*Math.sqrt(1-(d/(ry+.5))**2));R(cx-w,cy+d,2*w+1,1,c)}};
+for(const s of [-1,1]){E(90+s*17,y+9-f*2,10,11,'#e6d4ff');E(90+s*18,y+7-f*2,6,7,'#c9fbff');E(90+s*13,y+23+f,6,7,'#ffd1ec')}
+E(90,y+10,12,18,'#e0679b');
+for(let d=0;d<16;d++){const w=4+d*.6|0;R(90-w,y+13+d,2*w+1,1,d>12?'#8fe3b0':'#3fbf7f')}
+for(const s of [-1,1]){R(86+(s>0?7:0),y+29,2,9,'#ffd9b8');R(85+(s>0?8:0),y+37,4,2,'#e0679b');R(90+s*6-1,y+14,2,8,'#ffd9b8')}
+E(90,y+2,11,10,'#ffd9b8');E(90,y-6,11,5,'#e0679b');R(79,y-4,4,13,'#e0679b');R(98,y-4,4,13,'#e0679b');R(83,y-2,8,2,'#e0679b');
+for(const x of [85,95]){if(now%3000<150)R(x-2,y+4,5,1,'#3a1f4a');else{E(x,y+4,2,3,'#3a1f4a');R(x-1,y+2,2,2,'#fff')}R(x-2,y+8,4,1,'#ff8fa3')}
+R(89,y+9,3,1,'#a0413c');
+for(const [dx,dy] of [[0,-3],[-3,0],[3,0],[0,3]])E(99+dx,y-9+dy,2,2,'#fff');E(99,y-9,1,1,'#ffd966');
+for(let d=0;d<12;d++)R(97+d,y+21-d,1,2,'#c99a5b');R(108,y+6,3,7,'#ffd966');R(106,y+8,7,3,'#ffd966');
+for(let k=0;k<6;k++){const a=now/900+k;if((now/200+k|0)%3)R(90+Math.cos(a)*36,y+8+Math.sin(a)*28,2,2,'#ffe9a8')}}
+if(flash>0){g.globalAlpha=Math.min(1,flash);R(0,0,180,300,'#fff');g.globalAlpha=1;flash-=.04}
+if(noAt){const d=Math.max(0,Math.min(1,(now-noAt)/2200));const dk=g.createRadialGradient(90,150,Math.max(0,200*(1-d)-30),90,150,200*(1-d)+1);dk.addColorStop(0,'rgba(0,0,0,0)');dk.addColorStop(1,'#000');R(0,0,180,300,dk);g.globalAlpha=d*d;R(0,0,180,300,'#000');g.globalAlpha=1}
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

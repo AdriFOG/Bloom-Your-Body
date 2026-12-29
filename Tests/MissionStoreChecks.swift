@@ -12,54 +12,76 @@ struct MissionStoreChecks {
 
         if CommandLine.arguments[2] == "write" {
             let store = MissionStore(defaults: defaults) { time }
-            precondition(store.missions.count == 9 && store.totalXP == 0)
-            let first = store.missions[0]
-            store.toggleMission(first)
-            store.toggleMission(first)
-            precondition(store.totalXP == 10 && store.missions[0].isCompleted)
-            let done = store.missions[0]
-            store.toggleMission(done)
-            store.toggleMission(done)
-            precondition(store.totalXP == 0 && !store.missions[0].isCompleted)
-            for mission in store.missions { store.toggleMission(mission) }
-            precondition(store.totalXP == 90)
-            // Fuerza la escritura antes de terminar este proceso de prueba.
+            store.skipOnboarding()
+            precondition(store.catalog.count == 20)
+            precondition(store.activeHabits.count == 6)
+            store.applyAssignedHabits([
+                "salud.agua", "higiene.bucal", "autoestima.micrologros",
+                "salud.sueno", "higiene.piel", "psicologia.emocion"
+            ])
+            precondition(store.totalXP == 0)
+            precondition(store.level == 1)
+            store.completeHabit("salud.agua", minimum: false)
+            store.completeHabit("salud.agua", minimum: false)
+            precondition(store.totalXP == 10)
+            store.uncompleteHabit("salud.agua")
+            store.uncompleteHabit("salud.agua")
+            precondition(store.totalXP == 0)
+            store.completeHabit("salud.agua", minimum: true)
+            store.completeHabit("higiene.bucal", minimum: false)
+            store.completeHabit("autoestima.micrologros", minimum: false)
+            store.toggleMission(store.missions[0])
+            precondition(store.totalXP == 40)
             precondition(defaults.synchronize())
-            print("PASS: repeated events and XP")
+            print("PASS: unique XP, minimum version and six starter habits")
             return
         }
 
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = MissionStore(defaults: defaults) { time }
-        let yesterday = store.missions
-        precondition(yesterday.count == 9 && yesterday.allSatisfy { $0.isCompleted })
-        precondition(store.totalXP == 90)
+        precondition(store.totalXP == 40 && store.level == 1)
+        precondition(store.isHabitCompletedNow("salud.agua"))
         print("PASS: restore in another process")
 
         time = tomorrow
         store.checkAndResetIfNewDay()
-        precondition(store.missions.count == 9 && !store.missions.contains { $0.isCompleted })
-        store.toggleMission(yesterday[0])
-        precondition(store.totalXP == 90)
-        store.toggleMission(store.missions[0])
-        store.checkAndResetIfNewDay()
-        precondition(store.totalXP == 100 && store.level == 2 && store.xpInCurrentLevel == 0)
+        precondition(!store.isHabitCompletedNow("salud.agua"))
+        store.completeHabit("salud.agua", minimum: false)
+        precondition(store.totalXP == 50 && store.level == 1)
         let reopened = MissionStore(defaults: defaults) { time }
-        precondition(reopened.missions == store.missions && reopened.totalXP == 100)
+        precondition(reopened.totalXP == 50)
         time = calendar.date(byAdding: .day, value: 3, to: time)!
-        reopened.toggleMission(reopened.missions[0])
-        precondition(reopened.totalXP == 100 && !reopened.missions.contains { $0.isCompleted })
-        print("PASS: midnight, stale taps and skipped days")
+        reopened.checkAndResetIfNewDay()
+        precondition(reopened.totalXP == 50 && reopened.level == 1)
+        print("PASS: midnight and skipped days keep the level")
 
         defaults.removePersistentDomain(forName: suite)
-        defaults.set(try JSONEncoder().encode(yesterday), forKey: "bloom_missions")
-        defaults.set(190, forKey: "bloom_total_xp")
-        defaults.set(time, forKey: "bloom_last_reset")
+        let legacyMissions = [
+            Mission(title: "Beber un vaso de agua", category: .salud, isCompleted: true),
+            Mission(title: "Dar un paseo corto", category: .salud, isCompleted: false),
+            Mission(title: "Comer una fruta", category: .salud, isCompleted: false),
+            Mission(title: "Lavarse la cara", category: .higiene, isCompleted: false),
+            Mission(title: "Cepillarse los dientes", category: .higiene, isCompleted: true),
+            Mission(title: "Lavarse las manos", category: .higiene, isCompleted: false),
+            Mission(title: "Hacer la cama", category: .tareas, isCompleted: false),
+            Mission(title: "Abrir la ventana un momento", category: .tareas, isCompleted: false),
+            Mission(title: "Guardar una cosa en su sitio", category: .tareas, isCompleted: false),
+            Mission(title: "Saludar a Mini al empezar el día", category: .tareas, isCompleted: true)
+        ]
+        struct LegacyProgress: Codable {
+            let missions: [Mission]
+            let totalXP: Int
+            let day: Date
+        }
+        defaults.set(try JSONEncoder().encode(LegacyProgress(missions: legacyMissions, totalXP: 190, day: time)), forKey: "bloom_progress_v1")
         let migrated = MissionStore(defaults: defaults) { time }
-        precondition(migrated.missions == yesterday && migrated.totalXP == 190)
-        time = calendar.date(byAdding: .day, value: 1, to: time)!
-        let next = MissionStore(defaults: defaults) { time }
-        precondition(next.totalXP == 190 && !next.missions.contains { $0.isCompleted })
-        print("PASS: legacy progress and cold launch on a new day")
+        precondition(migrated.totalXP == 190 && migrated.level == 2)
+        precondition(migrated.onboardingCompleted)
+        precondition(migrated.isHabitCompletedNow("salud.agua"))
+        migrated.completeHabit("salud.agua", minimum: false)
+        precondition(migrated.totalXP == 190)
+        migrated.toggleMission(migrated.missions[0])
+        precondition(migrated.totalXP == 180)
+        print("PASS: legacy XP is preserved and mapped habits never pay twice")
     }
 }

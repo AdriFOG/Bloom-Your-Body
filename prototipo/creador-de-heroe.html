@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom Your Body: tu héroe</title>
+<meta name="claude:search" content="Creador de personaje en pixel art para un juego ambientado en Oz. Se elige nombre, piel, peinado, color de pelo, ojos, lentes y ropa, y se ve el héroe al instante.">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f4ea;--fg:#14281f;--card:#fff;--ac:#1f7a55;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--fg:#eef7ef;--card:#182a22;--ac:#5fd39a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a15;--fg:#eef7ef;--card:#182a22;--ac:#5fd39a;color-scheme:dark}
+body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font:20px VT323,monospace}
+main{max-width:420px;margin:auto}
+h1{margin:0 0 8px;text-align:center;font-size:30px}
+canvas{display:block;margin:auto;width:192px;height:256px;image-rendering:pixelated;background:var(--card);border:3px solid var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.row b{width:100%}
+button,input{font:20px VT323,monospace;color:var(--fg);background:var(--card);border:2px solid var(--ac);padding:4px 10px;min-height:36px}
+button[aria-pressed="true"]{outline:3px solid var(--fg)}
+.sw{width:36px;padding:0}
+input{width:100%;box-sizing:border-box}
+#msg{text-align:center;min-height:48px}
+</style>
+</head>
+<body>
+<main>
+<h1>Crea tu héroe</h1>
+<canvas id="c" width="48" height="64"></canvas>
+<div id="opts"></div>
+<div class="row"><b>Nombre</b><input id="name" maxlength="16" placeholder="¿Cómo te llamas?"></div>
+<div class="row"><button id="go">Caer en Oz</button></div>
+<p id="msg"></p>
+</main>
+<script>
+const O={piel:['Piel',['#ffe0c2','#f1c27d','#c68642','#8d5524','#5a3418'],1],
+pelo:['Peinado',['Corto','Largo','Rizado','Coletas','Rapado']],
+color:['Color de pelo',['#1d1b1b','#6b3f22','#d9a441','#b33a2b','#e0679b','#3f6fd1'],1],
+ojos:['Ojos',['#3a2414','#2f6fb0','#2f8f55','#6b6f76'],1],
+lentes:['Lentes',['No','Sí']],
+ropa:['Ropa',['Aventurero','Capa','Vestido']]};
+let s={piel:1,pelo:0,color:1,ojos:0,lentes:0,ropa:0,name:''};
+try{Object.assign(s,JSON.parse(localStorage.getItem('hero')))}catch(e){}
+const g=c.getContext('2d'),R=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
+function draw(){
+const k=O.piel[1][s.piel],h=O.color[1][s.color],e=O.ojos[1][s.ojos],p=s.pelo;
+g.clearRect(0,0,48,64);
+R(12,60,24,2,'#0004');
+if(s.ropa==1){R(12,33,24,22,'#a8323a')}
+if(p==1)R(11,10,26,30,h);
+if(p==3){R(6,18,7,18,h);R(35,18,7,18,h)}
+R(18,48,5,11,s.ropa==2?k:'#394a6b');R(25,48,5,11,s.ropa==2?k:'#394a6b');
+R(16,57,7,4,'#6b3f22');R(25,57,7,4,'#6b3f22');
+const t=['#2f8f55','#4a5a8c','#d9588a'][s.ropa];
+R(16,33,16,16,t);
+if(s.ropa==2){R(14,45,20,4,t);R(12,49,24,4,t)}else R(16,46,16,2,'#6b3f22');
+R(12,34,4,8,t);R(32,34,4,8,t);R(12,42,4,7,k);R(32,42,4,7,k);
+R(21,31,6,4,k);
+R(15,11,18,21,k);R(13,14,22,15,k);
+if(p==4)R(15,11,18,3,h+'99');
+else{R(15,7,18,8,h);R(13,10,22,6,h);R(13,16,3,p==1?14:6,h);R(32,16,3,p==1?14:6,h)}
+if(p==2)for(const [x,y] of [[11,8],[15,4],[21,3],[27,4],[32,8],[10,14],[33,14],[10,20],[33,20]])R(x,y,6,6,h);
+for(const x of [18,26]){R(x,20,4,5,e);R(x,20,2,2,'#fff')}
+R(15,25,3,2,'#ff8fa3');R(30,25,3,2,'#ff8fa3');R(21,28,6,1,'#a0413c');
+if(s.lentes){for(const x of [17,25]){R(x,19,6,1,'#222');R(x,25,6,1,'#222');R(x,19,1,7,'#222');R(x+5,19,1,7,'#222')}R(23,21,2,1,'#222')}
+R(28,36,2,6,'#fff');R(26,38,6,2,'#fff');R(28,38,2,2,'#ffd966')}
+function save(){try{localStorage.setItem('hero',JSON.stringify(s))}catch(e){}}
+function ui(){opts.innerHTML='';for(const [key,[label,list,isColor]] of Object.entries(O)){
+const row=document.createElement('div');row.className='row';row.innerHTML='<b>'+label+'</b>';
+list.forEach((v,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed',s[key]==i);
+if(isColor){b.className='sw';b.style.background=v;b.setAttribute('aria-label',label+' '+(i+1))}else b.textContent=v;
+b.onclick=()=>{s[key]=i;save();ui();draw()};row.append(b)});opts.append(row)}}
+document.getElementById('name').value=s.name||'';
+document.getElementById('name').oninput=ev=>{s.name=ev.target.value;save()};
+go.onclick=()=>{msg.textContent=s.name.trim()?'Mini: ¡Bienvenido a Oz, '+s.name.trim()+'! El reino te espera.':'Mini: ¡Espera! Primero dime tu nombre.'};
+ui();draw();
+</script>
+</body>
+</html>
