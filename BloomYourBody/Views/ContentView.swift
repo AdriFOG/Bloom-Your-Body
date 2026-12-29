@@ -37,22 +37,20 @@ struct ContentView: View {
         NavigationStack {
             List {
                 Section {
-                    HStack(alignment: .center, spacing: 16) {
-                        HeroSpriteView(hero: heroStore.hero, level: store.level, showBrooch: true)
-                            .frame(width: 96, height: 128)
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(heroStore.hero.name)
-                                .font(.title2.bold())
-                            Text("Nivel \(store.level) · \(BloomStage(level: store.level).rawValue)")
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.purple)
-                            ProgressView(value: Double(store.xpInCurrentLevel), total: 100)
-                                .tint(.purple)
-                            Text("\(store.xpInCurrentLevel) / 100 XP")
-                                .font(.subheadline.monospacedDigit())
-                            Text("\(store.totalXP) XP en total")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .center, spacing: 12) {
+                            HeroSpriteView(hero: heroStore.hero, level: store.level, showBrooch: true)
+                                .frame(width: 84, height: 112)
+                            BloomAvatar(level: store.level)
+                            levelDetails
+                        }
+                        VStack(alignment: .leading, spacing: 12) {
+                            HStack(alignment: .center, spacing: 16) {
+                                HeroSpriteView(hero: heroStore.hero, level: store.level, showBrooch: true)
+                                    .frame(width: 96, height: 128)
+                                levelDetails
+                            }
+                            BloomAvatar(level: store.level)
                         }
                     }
                     .padding(.vertical, 6)
@@ -158,6 +156,28 @@ struct ContentView: View {
                 store.checkAndResetIfNewDay()
             }
         }
+    }
+
+    private var levelDetails: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(heroStore.hero.name)
+                .font(.title2.bold())
+            Text("Nivel \(store.level)")
+                .font(.title3.bold())
+                .contentTransition(.numericText())
+            Text(BloomStage(level: store.level).rawValue)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.purple)
+            ProgressView(value: Double(store.xpInCurrentLevel), total: 100)
+                .tint(.purple)
+                .accessibilityLabel("Progreso al nivel \(store.level + 1)")
+            Text("\(store.xpInCurrentLevel) / 100 XP")
+                .font(.subheadline.monospacedDigit())
+            Text("\(store.totalXP) XP en total")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

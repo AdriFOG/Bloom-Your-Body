@@ -42,6 +42,7 @@
 		A1000000000000000000001A /* HabitCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001A /* HabitCatalogView.swift */; };
 		A1000000000000000000001B /* HabitDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001B /* HabitDetailView.swift */; };
 		A1000000000000000000001C /* HabitAssigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001C /* HabitAssigner.swift */; };
+		A1000000000000000000001D /* BloomAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001D /* BloomAvatar.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -80,6 +81,7 @@
 		A2000000000000000000001A /* HabitCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCatalogView.swift; sourceTree = "<group>"; };
 		A2000000000000000000001B /* HabitDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitDetailView.swift; sourceTree = "<group>"; };
 		A2000000000000000000001C /* HabitAssigner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitAssigner.swift; sourceTree = "<group>"; };
+		A2000000000000000000001D /* BloomAvatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BloomAvatar.swift; sourceTree = "<group>"; };
 		A30000000000000000000001 /* BloomYourBody.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BloomYourBody.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -155,6 +157,7 @@
 				A200000000000000000000F1 /* LibraryView.swift */,
 				A200000000000000000000F4 /* LibraryShelf.swift */,
 				A200000000000000000000F7 /* SpellStage.swift */,
+				A2000000000000000000001D /* BloomAvatar.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -281,6 +284,7 @@
 				A1000000000000000000001A /* HabitCatalogView.swift in Sources */,
 				A1000000000000000000001B /* HabitDetailView.swift in Sources */,
 				A1000000000000000000001C /* HabitAssigner.swift in Sources */,
+				A1000000000000000000001D /* BloomAvatar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -13,6 +13,7 @@ App iOS en SwiftUI para completar hábitos, ganar XP y subir de nivel.
 - Cadencias diaria, semanal, mensual y cuando ocurra
 - 10 XP por misión y 100 XP por nivel; faltar un día no baja de nivel
 - Jardín de Oz con una flor distinta por cada hábito conquistado
+- En la pantalla principal, la flor del broche evoluciona de semilla a brote, capullo y flor, y celebra cada subida de nivel
 - Hechizo diario opcional de Mini contra el Comandante de la Pereza y el Rey Demonio, con lectura por tramos o trazado
 - Avisos locales de Mini, que se pueden apagar
 - Persistencia local
