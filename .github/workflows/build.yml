@@ -2,9 +2,9 @@ name: Build iOS App
 
 on:
   push:
-    branches: [ base, main, intro, v1 ]
+    branches: [ base, main, intro, v1, feature/habitos, feature/biblioteca, integracion/v1 ]
   pull_request:
-    branches: [ base, main ]
+    branches: [ base, main, v1 ]
 
 jobs:
   build:
@@ -27,11 +27,30 @@ jobs:
 
     - name: Check daily missions and persisted XP
       run: |
-        swiftc BloomYourBody/Models/Mission.swift BloomYourBody/Store/MissionStore.swift \
-          Tests/MissionStoreChecks.swift -o "$RUNNER_TEMP/check-missions"
+        swiftc BloomYourBody/Models/Mission.swift BloomYourBody/Models/Habit.swift \
+          BloomYourBody/Models/HabitCatalog.swift BloomYourBody/Models/GardenFlower.swift \
+          BloomYourBody/Models/HabitAssigner.swift \
+          BloomYourBody/Store/MissionStore.swift Tests/MissionStoreChecks.swift \
+          -o "$RUNNER_TEMP/check-missions"
         suite="com.adri.BloomYourBody.tests.$(uuidgen)"
         "$RUNNER_TEMP/check-missions" "$suite" write
         "$RUNNER_TEMP/check-missions" "$suite" read
+
+    - name: Check habit chains, cadences, garden flowers and unique XP
+      run: |
+        swiftc BloomYourBody/Models/Mission.swift BloomYourBody/Models/Habit.swift \
+          BloomYourBody/Models/HabitCatalog.swift BloomYourBody/Models/GardenFlower.swift \
+          BloomYourBody/Models/HabitAssigner.swift \
+          BloomYourBody/Store/MissionStore.swift Tests/HabitStoreChecks.swift \
+          -o "$RUNNER_TEMP/check-habits"
+        "$RUNNER_TEMP/check-habits"
+
+    - name: Check Mini talk assignment of six starter habits
+      run: |
+        swiftc BloomYourBody/Models/Habit.swift BloomYourBody/Models/HabitCatalog.swift \
+          BloomYourBody/Models/HabitAssigner.swift Tests/HabitAssignerChecks.swift \
+          -o "$RUNNER_TEMP/check-assigner"
+        "$RUNNER_TEMP/check-assigner"
 
     - name: Check intro acceptance persistence
       run: |
@@ -51,6 +70,29 @@ jobs:
           Tests/ReadingSpellChecks.swift -o "$RUNNER_TEMP/check-spell"
         "$RUNNER_TEMP/check-spell"
 
+    - name: Validate library catalog and navigation
+      run: python3 Tests/validate_library.py
+
+    - name: Check library catalog, bookmarks and offline storage
+      run: |
+        folder="$RUNNER_TEMP/library-checks"
+        mkdir -p "$folder"
+        cp BloomYourBody/Resources/library.json "$folder/"
+        swiftc -swift-version 5 -warnings-as-errors \
+          BloomYourBody/Models/Mission.swift BloomYourBody/Models/LibraryCatalog.swift \
+          Tests/LibraryChecks.swift -o "$folder/LibraryChecks"
+        "$folder/LibraryChecks"
+
+    - name: Check daily reading spell campaign
+      run: |
+        swiftc BloomYourBody/Models/Mission.swift BloomYourBody/Models/Habit.swift \
+          BloomYourBody/Models/HabitCatalog.swift BloomYourBody/Models/GardenFlower.swift \
+          BloomYourBody/Models/HabitAssigner.swift BloomYourBody/Models/ReadingSpell.swift \
+          BloomYourBody/Models/LibraryCatalog.swift BloomYourBody/Models/SpellCampaign.swift \
+          BloomYourBody/Store/MissionStore.swift Tests/SpellCampaignChecks.swift \
+          -o "$RUNNER_TEMP/check-spell-campaign"
+        "$RUNNER_TEMP/check-spell-campaign"
+
     - name: Package unsigned iPhone IPA
       run: |
         xcodebuild -project BloomYourBody.xcodeproj -scheme BloomYourBody \
@@ -58,12 +100,27 @@ jobs:
           -derivedDataPath "$RUNNER_TEMP/device" CODE_SIGNING_ALLOWED=NO -quiet build
         mkdir Payload
         ditto "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/BloomYourBody.app" Payload/BloomYourBody.app
+        python3 - <<'PY'
+        import json, re
+        from urllib.parse import urlparse
+        with open("Payload/BloomYourBody.app/library.json") as catalog:
+            books = json.load(catalog)
+        assert books and len({b["id"] for b in books}) == len(books)
+        for book in books:
+            assert re.fullmatch(r"[A-Za-z0-9_-]{1,64}", book["id"])
+            assert all(book[key].strip() for key in ("title", "topic", "author"))
+            assert type(book["start"]) is int and book["start"] > 0
+            url = urlparse(book["url"])
+            assert url.scheme == "https" and url.hostname
+        PY
         test -x Payload/BloomYourBody.app/BloomYourBody
         xcrun lipo Payload/BloomYourBody.app/BloomYourBody -verify_arch arm64
         zip -qry BloomYourBody-1.0-unsigned.ipa Payload
         unzip -l BloomYourBody-1.0-unsigned.ipa | grep -F 'Payload/BloomYourBody.app/music.mp3'
         unzip -l BloomYourBody-1.0-unsigned.ipa | grep -F 'Payload/BloomYourBody.app/dark.mp3'
         unzip -l BloomYourBody-1.0-unsigned.ipa | grep -F 'Payload/BloomYourBody.app/VT323-Regular.ttf'
+        unzip -l BloomYourBody-1.0-unsigned.ipa | grep -F 'Payload/BloomYourBody.app/library.json'
+        unzip -l BloomYourBody-1.0-unsigned.ipa | grep -F 'Payload/BloomYourBody.app/spell-pages.json'
         shasum -a 256 BloomYourBody-1.0-unsigned.ipa
 
     - uses: actions/upload-artifact@v4
